@@ -90,6 +90,7 @@
 #nodeseek
 - 'DOMAIN-SUFFIX,nodeseek.com,自定义分流'
 - 'DOMAIN-SUFFIX,nodequality.com,自定义分流'
+- 'DOMAIN-SUFFIX,nodeimage.com,自定义分流'
 
 #pt
 - 'DOMAIN-KEYWORD,tracker,DIRECT'

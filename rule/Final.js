@@ -59,6 +59,7 @@ const customRules = [
   'DOMAIN-KEYWORD,wavve,狮城',
   'DOMAIN-SUFFIX,nodeseek.com,自定义分流',
   'DOMAIN-SUFFIX,nodequality.com,自定义分流',
+  'DOMAIN-SUFFIX,nodeimage.com,自定义分流',
   'DOMAIN-KEYWORD,tracker,DIRECT',
   'DOMAIN-KEYWORD,v6tracker,DIRECT',
   'DOMAIN,oss2-china-south-bucket.selectgroup.click,DIRECT',
