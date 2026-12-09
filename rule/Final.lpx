@@ -33,7 +33,7 @@
 
 #DNS
 DOMAIN-SUFFIX,xns.one,自定义分流
-DOMAIN-SUFFIX,magicrule.pages.dev,自定义分流
+DOMAIN-SUFFIX,magicrule.pages.dev,日本
 
 #Netflix检测
 DOMAIN-SUFFIX,ios.prod.cloud.netflix.com,REJECT
@@ -48,6 +48,7 @@ DOMAIN-SUFFIX,yangshipin.cn,DIRECT
 
 #openwebui
 DOMAIN-SUFFIX,openwebui.cn,自定义分流
+
 #观影
 IP-CIDR,217.12.220.40/32,自定义分流
 DOMAIN-SUFFIX,gying.si,自定义分流
