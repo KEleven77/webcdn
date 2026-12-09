@@ -118,7 +118,8 @@
 
 #元数据
 - 'DOMAIN-SUFFIX,thetvdb.com,自定义分流'
-- 'DOMAIN-SUFFIX,image.tmdb.org,DIRECT'
+- 'DOMAIN,image.tmdb.org,DIRECT'
+- 'DOMAIN-SUFFIX,tmdb.org,自定义分流'
 - 'DOMAIN-SUFFIX,cloudfront.net,DIRECT'
 - 'DOMAIN-SUFFIX,themoviedb.org,自定义分流'
 - 'DOMAIN-SUFFIX,fanart.tv,自定义分流'
