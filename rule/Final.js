@@ -58,6 +58,7 @@ const customRules = [
   'IP-CIDR,39.106.169.21/32,DIRECT',
   'DOMAIN-KEYWORD,astro,狮城',
   'DOMAIN-KEYWORD,wavve,狮城',
+  'DOMAIN-SUFFIX,croli.net,狮城',
   'DOMAIN-SUFFIX,nodeseek.com,自定义分流',
   'DOMAIN-SUFFIX,nodequality.com,自定义分流',
   'DOMAIN-SUFFIX,nodeimage.com,自定义分流',
