@@ -35,7 +35,10 @@
 - 'DOMAIN-SUFFIX,ios.prod.cloud.netflix.com,REJECT'
 - 'DOMAIN-SUFFIX,ios.ngp.prod.cloud.netflix.com,REJECT'
 
-
+#museAI
+- 'DOMAIN-SUFFIX,muse.ai,社交媒体'
+- 'DOMAIN-SUFFIX,museai.com,社交媒体'
+- 'DOMAIN-SUFFIX,ecto1.ai,社交媒体'
 
 #cctv
 - 'DOMAIN-SUFFIX,cctv.cn,DIRECT'
