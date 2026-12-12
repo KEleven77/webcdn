@@ -26,7 +26,6 @@
 #vmiss
 - 'DOMAIN-SUFFIX,app.vmiss.com,自定义分流'
 
-
 #DNS
 - 'DOMAIN-SUFFIX,xns.one,自定义分流'
 - 'DOMAIN-SUFFIX,magicrule.pages.dev,日本'
@@ -200,9 +199,47 @@
 # 以下规则需要海外线路
 ## 4GTV & Hamivideo
 - 'DOMAIN-SUFFIX,4gtv.tv,香港'
-- 'DOMAIN-SUFFIX,hinet.net,香港'
+- 'DOMAIN-SUFFIX,hinet.net,台湾'
 - 'DOMAIN-SUFFIX,ofiii.com,香港'
-
+#gooodies
+- 'DOMAIN-SUFFIX,gooodies.bid,兜底链式'
+- 'DOMAIN-SUFFIX,challenges.cloudflare.com,兜底链式'
+- 'DOMAIN-SUFFIX,ofiii.com,兜底链式'
+- 'DOMAIN-SUFFIX,litv.tv,兜底链式'
+- 'DOMAIN-SUFFIX,4gtv.tv,兜底链式'
+- 'DOMAIN-SUFFIX,ptsplus.tv,兜底链式'
+- 'DOMAIN-SUFFIX,eltaott.tv,兜底链式'
+- 'DOMAIN-SUFFIX,myvideo.net.tw,台湾'
+- 'DOMAIN-SUFFIX,hop.com.tw,台湾'
+- 'DOMAIN,fa0c43a43680425aa5f8bd53044e0e94.mediatailor.ap-southeast-1.amazonaws.com,兜底链式'
+- 'DOMAIN,ofissaifreepc.akamaized.net,兜底链式'
+- 'DOMAIN,kbro-cds.akamaized.net,兜底链式'
+- 'DOMAIN,live-1-twm.akamaized.net,兜底链式'
+- 'DOMAIN,tv.fltvshow.com.tw,台湾'
+- 'DOMAIN,www.dalitv.com.tw,台湾'
+- 'DOMAIN,5cac63a7bf69d.streamlock.net,兜底链式'
+- 'DOMAIN-SUFFIX,skycdp.com,兜底链式'
+- 'DOMAIN-SUFFIX,amagi.tv,兜底链式'
+- 'DOMAIN-SUFFIX,cbsnews.com,兜底链式'
+- 'DOMAIN-SUFFIX,fast.nbcuni.com,兜底链式'
+- 'DOMAIN-SUFFIX,thehlive.com,兜底链式'
+- 'DOMAIN-SUFFIX,ftven.fr,兜底链式'
+- 'DOMAIN-SUFFIX,franceinfo.fr,兜底链式'
+- 'DOMAIN-SUFFIX,sky.com,兜底链式'
+- 'DOMAIN-SUFFIX,tvb.com,兜底链式'
+- 'DOMAIN-SUFFIX,i9.ee,兜底链式'
+- 'DOMAIN,prd-vcache.edge-global.akamai.tvb.com,兜底链式'
+- 'DOMAIN,vs-hls-push-ww-live.akamaized.net,兜底链式'
+- 'DOMAIN,66e4bbba.wurl.com,兜底链式'
+- 'DOMAIN,d2e1asnsl7br7b.cloudfront.net,兜底链式'
+- 'DOMAIN,n24-cdn-live-ybc.ntv.co.jp,兜底链式'
+- 'DOMAIN,0b73ace69ebb45eaa249bb87837cb958.mediatailor.us-west-2.amazonaws.com,兜底链式'
+- 'DOMAIN,freqsyndlin.redbull.com,兜底链式'
+- 'DOMAIN-SUFFIX,cctv.cn,DIRECT'
+- 'DOMAIN-SUFFIX,cctv.com,DIRECT'
+- 'DOMAIN-SUFFIX,cntv.cn,DIRECT'
+- 'DOMAIN-SUFFIX,citvc.com,DIRECT'
+- 'DOMAIN-SUFFIX,yangshipin.cn,DIRECT'
 #防止tg转圈
 - 'IP-CIDR,95.161.76.100/31,REJECT-DROP,no-resolve'
 
