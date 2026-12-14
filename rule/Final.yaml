@@ -28,7 +28,7 @@
 
 #DNS
 - 'DOMAIN-SUFFIX,xns.one,自定义分流'
-- 'DOMAIN-SUFFIX,magicrule.pages.dev,日本'
+- 'DOMAIN-SUFFIX,magicrule.pages.dev,美国'
 
 #Netflix检测
 - 'DOMAIN-SUFFIX,ios.prod.cloud.netflix.com,REJECT'
