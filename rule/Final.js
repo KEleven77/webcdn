@@ -26,6 +26,7 @@ const customRules = [
   'DOMAIN-SUFFIX,xns.one,自定义分流',
   'DOMAIN,magicrule.pages.dev,美国',
   'DOMAIN,rule2-ze9.pages.dev,美国',
+  'DOMAIN,rule-26r.pages.dev,美国',
   'DOMAIN-SUFFIX,ios.prod.cloud.netflix.com,REJECT',
   'DOMAIN-SUFFIX,ios.ngp.prod.cloud.netflix.com,REJECT',
   'DOMAIN-SUFFIX,cctv.cn,DIRECT',
