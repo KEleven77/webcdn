@@ -52,6 +52,7 @@ const customRules = [
   'DOMAIN,hdhive.tgtodrive.top,自定义分流',
   'DOMAIN-SUFFIX,pay.lind0.cn,自定义分流',
   'DOMAIN,faka.embyhod.com,自定义分流',
+  'DOMAIN-SUFFIX,pting.club,自定义分流',
   'IP-CIDR,103.212.187.44/32,DIRECT',
   'IP-CIDR,165.99.43.118/32,DIRECT',
   'IP-CIDR,50.7.158.194/32,日本',

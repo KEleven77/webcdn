@@ -81,6 +81,9 @@
 
 - 'DOMAIN,faka.embyhod.com,自定义分流'
 
+#蜂巢
+- 'DOMAIN-SUFFIX,pting.club,自定义分流'
+
 # IP CIDR 规则
 - 'IP-CIDR,103.212.187.44/32,DIRECT'
 - 'IP-CIDR,165.99.43.118/32,DIRECT'
