@@ -1,0 +1,361 @@
+# 此文件由 scripts/sync_reka.py 自动生成。
+schema-version: 1
+kind: module
+
+meta:
+  id: telegram-optimization
+  name: "Telegram优化"
+  description: "Telegram 域名、IP 和 CDN 分流，按上游范围拦截 UDP。请在参数设置中选择策略组。"
+
+arguments:
+  route-policy:
+    type: policy
+    default: direct
+    label: 分流策略组
+  block-udp:
+    type: bool
+    default: true
+    label: 屏蔽 Telegram UDP
+  route-telegram:
+    type: bool
+    default: true
+    label: Telegram 域名和 IP 分流
+  route-cdn:
+    type: bool
+    default: true
+    label: Telegram CDN 分流
+
+rules:
+  - match:
+      and:
+        - network: udp
+        - domain-suffix: "telegram.org"
+    policy: reject
+    enabled: $arg.block-udp
+  - match:
+      and:
+        - network: udp
+        - domain-suffix: "t.me"
+    policy: reject
+    enabled: $arg.block-udp
+  - match:
+      and:
+        - network: udp
+        - domain-suffix: "telegram-cdn.org"
+    policy: reject
+    enabled: $arg.block-udp
+  - match:
+      and:
+        - network: udp
+        - domain-suffix: "cdn-telegram.org"
+    policy: reject
+    enabled: $arg.block-udp
+  - match:
+      and:
+        - network: udp
+        - domain-suffix: "telesco.pe"
+    policy: reject
+    enabled: $arg.block-udp
+  - match:
+      and:
+        - network: udp
+        - ip-cidr: "91.108.0.0/16"
+    policy: reject
+    enabled: $arg.block-udp
+  - match:
+      and:
+        - network: udp
+        - ip-cidr: "149.154.160.0/20"
+    policy: reject
+    enabled: $arg.block-udp
+  - match:
+      and:
+        - network: udp
+        - ip-cidr: "5.28.192.0/18"
+    policy: reject
+    enabled: $arg.block-udp
+  - match:
+      and:
+        - network: udp
+        - ip-cidr: "109.239.140.0/24"
+    policy: reject
+    enabled: $arg.block-udp
+  - match:
+      ip-cidr: "91.108.4.0/22"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "91.108.8.0/22"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "91.108.12.0/22"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "91.108.16.0/22"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "91.108.56.0/22"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "91.108.58.0/23"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "91.108.20.0/22"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "91.108.36.0/23"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "91.108.42.0/24"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "91.108.56.0/23"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "91.108.4.0/22"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "149.154.160.0/20"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "149.154.164.0/22"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "149.154.167.0/24"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "149.154.168.0/22"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "149.154.172.0/22"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "149.154.175.0/24"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "5.28.192.0/18"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "109.239.140.0/24"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "91.105.192.0/23"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "91.108.13.0/24"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "91.108.17.0/24"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "91.108.21.0/24"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "91.108.57.0/24"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "91.108.61.0/24"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "91.108.62.0/24"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "91.108.63.0/24"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-cidr: "149.154.160.0/20"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-asn: "44907"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-asn: "211157"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      ip-asn: "62041"
+      no-resolve: true
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      domain-suffix: "telegram.org"
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      domain-suffix: "t.me"
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      domain-suffix: "tdesktop.com"
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      domain-suffix: "telegra.ph"
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      domain-suffix: "telegram.dog"
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      domain-suffix: "telegram.me"
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      domain-suffix: "telegram.space"
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      domain-suffix: "telesco.pe"
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      domain-suffix: "graph.org"
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      domain-suffix: "stel.com"
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      domain-suffix: "comments.app"
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      domain-suffix: "quiz.directory"
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      domain-suffix: "telegramcdn.org"
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      domain-suffix: "cdn-telegram.org"
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      domain-suffix: "telergam.com"
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      domain-suffix: "web.telegram.org"
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      domain-suffix: "desktop.telegram.org"
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      domain-suffix: "macos.telegram.org"
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      domain-suffix: "ios.telegram.org"
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      domain-suffix: "android.telegram.org"
+    policy: $arg.route-policy
+    enabled: $arg.route-telegram
+  - match:
+      domain-suffix: "cdn-telegram.org"
+    policy: $arg.route-policy
+    enabled: $arg.route-cdn
+  - match:
+      domain-suffix: "telegram-cdn.org"
+    policy: $arg.route-policy
+    enabled: $arg.route-cdn
+  - match:
+      domain-suffix: "telegramdownload.com"
+    policy: $arg.route-policy
+    enabled: $arg.route-cdn
+  - match:
+      domain-suffix: "usercontent.dev"
+    policy: $arg.route-policy
+    enabled: $arg.route-cdn
+  - match:
+      domain-suffix: "mbrx.app"
+    policy: $arg.route-policy
+    enabled: $arg.route-cdn
+  - match:
+      domain-suffix: "telega.one"
+    policy: $arg.route-policy
+    enabled: $arg.route-cdn
+  - match:
+      domain-suffix: "tg.dev"
+    policy: $arg.route-policy
+    enabled: $arg.route-cdn
+  - match:
+      domain-suffix: "tx.me"
+    policy: $arg.route-policy
+    enabled: $arg.route-cdn
+  - match:
+      domain-suffix: "telesco.pe"
+    policy: $arg.route-policy
+    enabled: $arg.route-cdn
+  - match:
+      domain-suffix: "platao.com"
+    policy: $arg.route-policy
+    enabled: $arg.route-cdn
+  - match:
+      domain-suffix: "telegramcdn.net"
+    policy: $arg.route-policy
+    enabled: $arg.route-cdn

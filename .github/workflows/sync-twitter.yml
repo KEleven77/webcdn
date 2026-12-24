@@ -1,4 +1,4 @@
-name: Sync Twitter Surge and Loon plugins
+name: Sync Twitter modules
 
 on:
   schedule:
@@ -10,6 +10,7 @@ on:
     paths:
       - ".github/workflows/sync-twitter.yml"
       - "scripts/sync_twitter.py"
+      - "scripts/sync_reka.py"
 
 permissions:
   contents: write
@@ -33,10 +34,11 @@ jobs:
             'https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/Module/Twitter%E6%9C%80%E9%AB%98%E7%95%AB%E8%B3%AA.sgmodule' \
             --output "$RUNNER_TEMP/twitter-upstream.sgmodule"
           python3 scripts/sync_twitter.py "$RUNNER_TEMP/twitter-upstream.sgmodule"
+          python3 scripts/sync_reka.py twitter
 
       - name: Commit plugin changes
         run: |
-          git add -- 'Surge/Twitter最高画质.sgmodule' 'Loon/Twitter最高画质.plugin'
+          git add -- 'Surge/Twitter最高画质.sgmodule' 'Loon/Twitter最高画质.plugin' 'Reka/Twitter最高画质.rkmod'
           if git diff --cached --quiet; then
             echo "The Twitter plugins are up to date."
             exit 0
