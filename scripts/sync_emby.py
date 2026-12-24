@@ -1,10 +1,15 @@
 import json
 from pathlib import Path
 
+from loon_to_mihomo import normalize_ip, render_js, yaml_quote
+
 
 SOURCE = Path("Loon/emby.lpx")
 SURGE_PATH = Path("Surge/emby.sgmodule")
 REKA_PATH = Path("Reka/emby.rkmod")
+MIHOMO_JS_PATH = Path("Mihomo/emby.js")
+MIHOMO_YAML_PATH = Path("Mihomo/emby.yaml")
+EMBY_GROUP = "Emby"
 MATCH_KEYS = {
     "DOMAIN": "domain",
     "DOMAIN-SUFFIX": "domain-suffix",
@@ -27,7 +32,7 @@ REKA_POLICIES = {
 }
 
 
-def convert(source: str) -> tuple[str, str]:
+def convert(source: str) -> tuple[str, str, str, str]:
     header, separator, rules = source.partition("[Rule]\n")
     if not separator:
         raise ValueError("Missing [Rule] section in Loon/emby.lpx")
@@ -45,7 +50,7 @@ def convert(source: str) -> tuple[str, str]:
         "# Generated from Loon/emby.lpx.",
         *(f"#!{key}={metadata[key]}" for key in ("name", "desc", "author", "icon", "homepage", "date")
           if key in metadata),
-        "#!arguments=emby_policy:Emby",
+        f"#!arguments=emby_policy:{EMBY_GROUP}",
         "#!arguments-desc=emby_policy：填写主配置中已有的策略或策略组名称",
         "",
         "[Rule]",
@@ -62,17 +67,20 @@ def convert(source: str) -> tuple[str, str]:
         "    label: Emby 策略组", "", "rules:",
     ])
 
-    rule_count = 0
+    mihomo_rules = []
+    mihomo_yaml = [f"# Generated from {SOURCE}.", "+rules:"]
     for number, original in enumerate(rules.splitlines(), len(header.splitlines()) + 2):
         line = original.strip()
         if not line:
             surge.append("")
             reka.append("")
+            mihomo_yaml.append("")
             continue
         if line.startswith(("#", ";", "//")):
             comment = line if line.startswith("#") else "# " + line.lstrip(";/").strip()
             surge.append(comment)
             reka.append("  " + comment)
+            mihomo_yaml.append(comment)
             continue
 
         fields = [part.strip() for part in line.split(",")]
@@ -90,16 +98,21 @@ def convert(source: str) -> tuple[str, str]:
         if no_resolve:
             reka.append("      no-resolve: true")
         reka.append(f"    policy: {REKA_POLICIES[policy]}")
-        rule_count += 1
+        mihomo_policy = EMBY_GROUP if policy == "PROXY" else policy
+        mihomo_rule = ",".join((kind, normalize_ip(kind, target), mihomo_policy, *fields[3:]))
+        mihomo_rules.append(mihomo_rule)
+        mihomo_yaml.append("- " + yaml_quote(mihomo_rule))
 
-    if not metadata.get("name") or not rule_count:
+    if not metadata.get("name") or not mihomo_rules:
         raise ValueError("Expected a plugin name and at least one Emby rule")
     surge_text = "\n".join(surge).rstrip() + "\n"
     reka_text = "\n".join(reka).rstrip() + "\n"
-    return surge_text, reka_text
+    return surge_text, reka_text, render_js(SOURCE, mihomo_rules), "\n".join(mihomo_yaml).rstrip() + "\n"
 
 
 if __name__ == "__main__":
-    surge, reka = convert(SOURCE.read_text(encoding="utf-8-sig"))
+    surge, reka, mihomo_js, mihomo_yaml = convert(SOURCE.read_text(encoding="utf-8-sig"))
     SURGE_PATH.write_text(surge, encoding="utf-8")
     REKA_PATH.write_text(reka, encoding="utf-8")
+    MIHOMO_JS_PATH.write_text(mihomo_js, encoding="utf-8")
+    MIHOMO_YAML_PATH.write_text(mihomo_yaml, encoding="utf-8")
