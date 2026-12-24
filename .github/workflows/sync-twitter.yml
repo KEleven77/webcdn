@@ -38,7 +38,7 @@ jobs:
 
       - name: Commit plugin changes
         run: |
-          git add -- 'Surge/Twitter最高画质.sgmodule' 'Loon/Twitter最高画质.plugin' 'Reka/Twitter最高画质.rkmod'
+          git add -- 'Surge/Twitter最高画质.sgmodule' 'Loon/Twitter最高画质.lpx' 'Reka/Twitter最高画质.rkmod'
           if git diff --cached --quiet; then
             echo "The Twitter plugins are up to date."
             exit 0

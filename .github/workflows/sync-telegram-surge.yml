@@ -38,7 +38,7 @@ jobs:
 
       - name: Commit plugin changes
         run: |
-          git add -- 'Surge/Telegram优化.sgmodule' 'Loon/Telegram优化.plugin' 'Reka/Telegram优化.rkmod'
+          git add -- 'Surge/Telegram优化.sgmodule' 'Loon/Telegram优化.lpx' 'Reka/Telegram优化.rkmod'
           if git diff --cached --quiet; then
             echo "The Telegram plugins are up to date."
             exit 0

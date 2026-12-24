@@ -121,4 +121,4 @@ if __name__ == "__main__":
     upstream = Path(sys.argv[1]).read_text(encoding="utf-8-sig")
     surge, loon = convert(upstream)
     Path(f"Surge/{NAME}.sgmodule").write_text(surge, encoding="utf-8")
-    Path(f"Loon/{NAME}.plugin").write_text(loon, encoding="utf-8")
+    Path(f"Loon/{NAME}.lpx").write_text(loon, encoding="utf-8")

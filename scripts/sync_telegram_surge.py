@@ -8,7 +8,7 @@ ARGUMENT = "telegram_policy"
 PLACEHOLDER = "{{{telegram_policy}}}"
 ARGUMENT_HELP = "telegram_policy：填写主配置中已有的策略或策略组名称，默认飛機電報"
 DESTINATION = Path("Surge/Telegram优化.sgmodule")
-LOON_DESTINATION = Path("Loon/Telegram优化.plugin")
+LOON_DESTINATION = Path("Loon/Telegram优化.lpx")
 
 RULE_POLICY = re.compile(
     r"^([ \t]*(?:FINAL,|[A-Z][A-Z0-9-]*,[ \t]*(?:\(.*\)|[^,]*),)[ \t]*)"
