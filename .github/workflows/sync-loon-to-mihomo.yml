@@ -7,6 +7,7 @@ on:
     paths:
       - "Loon/Final.lpx"
       - "scripts/loon_to_mihomo.py"
+      - "scripts/sync_final_modules.py"
       - ".github/workflows/sync-loon-to-mihomo.yml"
 
   workflow_dispatch:
@@ -34,12 +35,14 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Generate Mihomo files
-        run: python scripts/loon_to_mihomo.py
+      - name: Generate Mihomo, Surge and Reka files
+        run: |
+          python scripts/loon_to_mihomo.py
+          python scripts/sync_final_modules.py
 
       - name: Commit generated files
         run: |
-          git add -- Mihomo/Final.yaml Mihomo/Final.js
+          git add -- Mihomo/Final.yaml Mihomo/Final.js Surge/Final.sgmodule Reka/Final.rkmod
           if git diff --cached --quiet; then
             echo "No changes"
             exit 0
@@ -48,6 +51,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git commit -m "chore: sync Mihomo rules from Loon"
+          git commit -m "Sync Final outputs from Loon"
 
           git push
