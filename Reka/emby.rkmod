@@ -1,0 +1,102 @@
+schema-version: 1
+kind: module
+# Generated from Loon/emby.lpx.
+
+meta:
+  id: eleven.emby
+  name: "Emby代理"
+  description: "Emby服务器代理"
+  author: "KEleven"
+
+arguments:
+  emby-policy:
+    type: policy
+    default: direct
+    label: Emby 策略组
+
+rules:
+
+  # NMEmby
+  - match:
+      domain: "film.ohhhh.org"
+    policy: $arg.emby-policy
+
+  # CC公益
+  - match:
+      domain: "play.ccisp.eu.org"
+    policy: $arg.emby-policy
+
+  #卡戎
+  - match:
+      domain: "play.charontv.com"
+    policy: $arg.emby-policy
+
+  #pual电报服
+  - match:
+      domain: "cf.imetyou.top"
+    policy: $arg.emby-policy
+
+  #终点站
+  - match:
+      domain: "pub1.emby.wtf"
+    policy: $arg.emby-policy
+  - match:
+      domain: "pub2.emby.wtf"
+    policy: $arg.emby-policy
+  - match:
+      domain: "pub3.emby.wtf"
+    policy: $arg.emby-policy
+  - match:
+      domain: "c.emby.wtf"
+    policy: $arg.emby-policy
+
+  # 垃圾影音
+  - match:
+      domain: "cf.xmsl.org"
+    policy: $arg.emby-policy
+  - match:
+      domain: "cf.emby.moe"
+    policy: $arg.emby-policy
+  - match:
+      domain: "cflocal.xxlb.net"
+    policy: $arg.emby-policy
+
+  ## 惊蛰
+  - match:
+      domain-suffix: "emby.jingzhe.pro"
+    policy: $arg.emby-policy
+
+  ## Saturday.lite
+  - match:
+      domain: "lite.saturdayent.top"
+    policy: $arg.emby-policy
+
+  ## 月饼
+  - match:
+      domain: "emby.my"
+    policy: $arg.emby-policy
+  - match:
+      domain: "proxyz-c12d559e06d0bf7f.louyumingdeshizhu.com"
+    policy: $arg.emby-policy
+  - match:
+      domain-keyword: "proxyz"
+    policy: $arg.emby-policy
+  - match:
+      domain-suffix: "louyumingdeshizhu.com"
+    policy: $arg.emby-policy
+
+  #众映
+  - match:
+      domain: "rais115.huuwnb.cn"
+    policy: direct
+  - match:
+      domain: "rais115.mrstudio.vip"
+    policy: direct
+  - match:
+      domain-keyword: "rais115"
+    policy: direct
+
+  ## NANFLIX
+  - match:
+      domain: "usa.nanflix.net"
+    policy: $arg.emby-policy

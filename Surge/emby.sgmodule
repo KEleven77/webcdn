@@ -1,0 +1,53 @@
+# Generated from Loon/emby.lpx.
+#!name=Emby代理
+#!desc=Emby服务器代理
+#!author=KEleven
+#!icon=https://raw.githubusercontent.com/RuCu6/Loon/main/Icons/app/emby.png
+#!date=2026-06-21
+#!arguments=emby_policy:Emby
+#!arguments-desc=emby_policy：填写主配置中已有的策略或策略组名称
+
+[Rule]
+
+# NMEmby
+DOMAIN,film.ohhhh.org,{{{emby_policy}}}
+
+# CC公益
+DOMAIN,play.ccisp.eu.org,{{{emby_policy}}}
+
+#卡戎
+DOMAIN,play.charontv.com,{{{emby_policy}}}
+
+#pual电报服
+DOMAIN,cf.imetyou.top,{{{emby_policy}}}
+
+#终点站
+DOMAIN,pub1.emby.wtf,{{{emby_policy}}}
+DOMAIN,pub2.emby.wtf,{{{emby_policy}}}
+DOMAIN,pub3.emby.wtf,{{{emby_policy}}}
+DOMAIN,c.emby.wtf,{{{emby_policy}}}
+
+# 垃圾影音
+DOMAIN,cf.xmsl.org,{{{emby_policy}}}
+DOMAIN,cf.emby.moe,{{{emby_policy}}}
+DOMAIN,cflocal.xxlb.net,{{{emby_policy}}}
+
+## 惊蛰
+DOMAIN-SUFFIX,emby.jingzhe.pro,{{{emby_policy}}}
+
+## Saturday.lite
+DOMAIN,lite.saturdayent.top,{{{emby_policy}}}
+
+## 月饼
+DOMAIN,emby.my,{{{emby_policy}}}
+DOMAIN,proxyz-c12d559e06d0bf7f.louyumingdeshizhu.com,{{{emby_policy}}}
+DOMAIN-KEYWORD,proxyz,{{{emby_policy}}}
+DOMAIN-SUFFIX,louyumingdeshizhu.com,{{{emby_policy}}}
+
+#众映
+DOMAIN,rais115.huuwnb.cn,DIRECT
+DOMAIN,rais115.mrstudio.vip,DIRECT
+DOMAIN-KEYWORD,rais115,DIRECT
+
+## NANFLIX
+DOMAIN,usa.nanflix.net,{{{emby_policy}}}
