@@ -30,9 +30,9 @@ UDP_BLOCK = re.compile(
 
 def module_header(module_id: str, name: str, description: str) -> list[str]:
     return [
-        "# 此文件由 scripts/sync_reka.py 自动生成。",
         "schema-version: 1",
         "kind: module",
+        "# 此文件由 scripts/sync_reka.py 自动生成。",
         "",
         "meta:",
         f"  id: {module_id}",
@@ -136,7 +136,15 @@ def render_twitter(surge: str) -> str:
     for rule in section_lines(surge, "Rule"):
         lines.extend(routing_rule(rule, SURGE_POLICY))
 
-    lines.extend(["", "mitm:", "  hostnames:", f"    - {IMAGE_HOST}", "", "http-rewrites:"])
+    lines.extend([
+        "",
+        "mitm:",
+        "  hostnames:",
+        f"    - {IMAGE_HOST}",
+        "  auto-quic-block: true",
+        "",
+        "http-rewrites:",
+    ])
     for rewrite in section_lines(surge, "URL Rewrite"):
         pattern, target, action = rewrite.split()
         if action not in {"header", "302", "307"}:

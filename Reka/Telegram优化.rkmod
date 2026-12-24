@@ -1,6 +1,6 @@
-# 此文件由 scripts/sync_reka.py 自动生成。
 schema-version: 1
 kind: module
+# 此文件由 scripts/sync_reka.py 自动生成。
 
 meta:
   id: telegram-optimization
