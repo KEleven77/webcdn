@@ -1,9 +1,9 @@
 from pathlib import Path
 import sys
 
-SOURCE = Path("rule/Final.lpx")
-YAML_TARGET = Path("rule/Final.yaml")
-JS_TARGET = Path("rule/Final.js")
+SOURCE = Path("Loon/Final.lpx")
+YAML_TARGET = Path("Mihomo/Final.yaml")
+JS_TARGET = Path("Mihomo/Final.js")
 
 POLICY_MAP = {
     "REJECT-NO-DROP": "REJECT-DROP",
