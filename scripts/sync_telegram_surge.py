@@ -10,6 +10,14 @@ ARGUMENT_HELP = "telegram_policy：填写主配置中已有的策略或策略组
 DESTINATION = Path("Surge/Telegram优化.sgmodule")
 LOON_DESTINATION = Path("Loon/Telegram优化.lpx")
 
+# Local additions that must survive each upstream refresh.
+LOCAL_IPV6_NETWORKS = (
+    "2001:67c:4e8::/48",
+    "2001:b28:f23c::/47",
+    "2001:b28:f23f::/48",
+    "2a0a:f280::/29",
+)
+
 RULE_POLICY = re.compile(
     r"^([ \t]*(?:FINAL,|[A-Z][A-Z0-9-]*,[ \t]*(?:\(.*\)|[^,]*),)[ \t]*)"
     + UPSTREAM_POLICY
@@ -73,7 +81,23 @@ def render_module(source: str) -> str:
 
     if not changed:
         raise ValueError(f"No rules found with upstream policy {UPSTREAM_POLICY}")
-    return "\n".join(lines) + "\n"
+    rule_start = next(index for index, line in enumerate(lines) if line.strip() == "[Rule]") + 1
+    rule_end = next(
+        (index for index in range(rule_start, len(lines)) if re.fullmatch(r"\[[^\]]+\]", lines[index].strip())),
+        len(lines),
+    )
+    existing = {
+        tuple(field.strip() for field in line.split(","))
+        for line in lines[rule_start:rule_end]
+    }
+    additions = [
+        f"IP-CIDR6,{network},{PLACEHOLDER},no-resolve"
+        for network in LOCAL_IPV6_NETWORKS
+        if ("IP-CIDR6", network, PLACEHOLDER, "no-resolve") not in existing
+    ]
+    if additions:
+        lines[rule_end:rule_end] = ["", "# Local Telegram IPv6 routes", *additions, ""]
+    return "\n".join(lines).rstrip() + "\n"
 
 
 def render_loon_plugin(module: str) -> str:
