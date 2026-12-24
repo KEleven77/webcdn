@@ -11,6 +11,7 @@ on:
       - ".github/workflows/sync-telegram-surge.yml"
       - "scripts/sync_telegram_surge.py"
       - "scripts/sync_reka.py"
+      - "scripts/loon_to_mihomo.py"
 
 permissions:
   contents: write
@@ -38,7 +39,7 @@ jobs:
 
       - name: Commit plugin changes
         run: |
-          git add -- 'Surge/Telegram优化.sgmodule' 'Loon/Telegram优化.lpx' 'Reka/Telegram优化.rkmod'
+          git add -- 'Surge/Telegram优化.sgmodule' 'Loon/Telegram优化.lpx' 'Reka/Telegram优化.rkmod' 'Mihomo/Telegram优化.js' 'Mihomo/Telegram优化.yaml'
           if git diff --cached --quiet; then
             echo "The Telegram plugins are up to date."
             exit 0

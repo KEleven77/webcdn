@@ -2,6 +2,8 @@ import re
 import sys
 from pathlib import Path
 
+from loon_to_mihomo import render_js, yaml_quote
+
 
 UPSTREAM_POLICY = "飛機電報"
 ARGUMENT = "telegram_policy"
@@ -9,6 +11,8 @@ PLACEHOLDER = "{{{telegram_policy}}}"
 ARGUMENT_HELP = "telegram_policy：填写主配置中已有的策略或策略组名称，默认飛機電報"
 DESTINATION = Path("Surge/Telegram优化.sgmodule")
 LOON_DESTINATION = Path("Loon/Telegram优化.lpx")
+MIHOMO_JS = Path("Mihomo/Telegram优化.js")
+MIHOMO_YAML = Path("Mihomo/Telegram优化.yaml")
 
 # Local additions that must survive each upstream refresh.
 LOCAL_IPV6_NETWORKS = (
@@ -100,7 +104,7 @@ def render_module(source: str) -> str:
     return "\n".join(lines).rstrip() + "\n"
 
 
-def render_loon_plugin(module: str) -> str:
+def collect_plugin_rules(module: str) -> tuple[list[str], list[str], list[str]]:
     arguments = next(line.removeprefix("#!arguments=") for line in module.splitlines()
                      if line.startswith("#!arguments="))
     defaults = dict(argument.split(":", 1) for argument in arguments.split(",") if ":" in argument)
@@ -142,6 +146,11 @@ def render_loon_plugin(module: str) -> str:
     if active_switch or not (domains or addresses):
         raise ValueError("Incomplete Telegram rules for Loon")
 
+    return blocks, domains, addresses
+
+
+def render_loon_plugin(module: str) -> str:
+    blocks, domains, addresses = collect_plugin_rules(module)
     plugin = [
         "#!name=Telegram优化",
         "#!desc=Telegram 域名、IP 与 CDN 分流，拦截上游指定的 UDP 流量。请在插件设置中选择代理策略组。",
@@ -157,9 +166,27 @@ def render_loon_plugin(module: str) -> str:
     return "\n".join(plugin).rstrip() + "\n"
 
 
+def render_mihomo(module: str) -> tuple[str, str]:
+    blocks, domains, addresses = collect_plugin_rules(module)
+    # Reject the UDP matches before the broader Telegram routes.
+    rules = [
+        rule.replace("(PROTOCOL,UDP)", "(NETWORK,udp)").removesuffix("REJECT-NO-DROP") + "REJECT"
+        for rule in blocks
+    ]
+    for matcher in domains + addresses:
+        kind, target, *options = matcher[1:-1].split(",")
+        rules.append(",".join((kind, target, UPSTREAM_POLICY, *options)))
+    source = Path("ConsHorGod/Surge/Module/Telegram優化.sgmodule + local IPv6 routes")
+    yaml = "\n".join(["+rules:", *("- " + yaml_quote(rule) for rule in rules)]) + "\n"
+    return render_js(source, rules), yaml
+
+
 if __name__ == "__main__":
     source = Path(sys.argv[1]).read_text(encoding="utf-8-sig")
     module = render_module(source)
     plugin = render_loon_plugin(module)
+    mihomo_js, mihomo_yaml = render_mihomo(module)
     DESTINATION.write_text(module, encoding="utf-8")
     LOON_DESTINATION.write_text(plugin, encoding="utf-8")
+    MIHOMO_JS.write_text(mihomo_js, encoding="utf-8")
+    MIHOMO_YAML.write_text(mihomo_yaml, encoding="utf-8")
