@@ -1,0 +1,626 @@
+schema-version: 1
+kind: module
+
+meta:
+  id: eleven.final-rules
+  name: "自定义分流"
+  description: "自定义分流"
+  author: "K11"
+
+arguments:
+  group-82b2c0a23c93315f:
+    type: policy
+    default: "自定义分流"
+    label: "自定义分流"
+  group-58857e5318f3090b:
+    type: policy
+    default: "美国"
+    label: "美国"
+  group-cf2abf0c5be326cb:
+    type: policy
+    default: "日本"
+    label: "日本"
+  group-33db161daa042c42:
+    type: policy
+    default: "台湾"
+    label: "台湾"
+  group-0a0cd9cbcb75ca40:
+    type: policy
+    default: "狮城"
+    label: "狮城"
+  group-acdd1e734125f341:
+    type: policy
+    default: "Telegram"
+    label: "Telegram"
+  group-d448d143c4e04eb6:
+    type: policy
+    default: "香港"
+    label: "香港"
+  group-bdc2bedcd4c52c07:
+    type: policy
+    default: "兜底分流"
+    label: "兜底分流"
+
+rules:
+  #VPS
+  - match:
+      domain-suffix: "itdog.cn"
+    policy: direct
+  # 天理云
+  - match:
+      domain-suffix: "tianliyun.cn"
+    policy: $arg.group-82b2c0a23c93315f
+  # andnode
+  - match:
+      domain-suffix: "andnode.com"
+    policy: $arg.group-82b2c0a23c93315f
+  # 伤心的云
+  - match:
+      domain-suffix: "sadidc.com"
+    policy: $arg.group-82b2c0a23c93315f
+  - match:
+      domain-suffix: "19966998.xyz"
+    policy: $arg.group-82b2c0a23c93315f
+  # 懒猫
+  - match:
+      domain: "hinet.lazycat.cv"
+    policy: direct
+  # jtti
+  - match:
+      domain-suffix: "jtti.cc"
+    policy: $arg.group-82b2c0a23c93315f
+  # acgf
+  - match:
+      domain-suffix: "acgf.vip"
+    policy: $arg.group-82b2c0a23c93315f
+  # ty云
+  - match:
+      domain-suffix: "tyyunidc.cn"
+    policy: $arg.group-82b2c0a23c93315f
+  # matrixidc
+  - match:
+      domain-suffix: "matrixidc.net"
+    policy: $arg.group-82b2c0a23c93315f
+  # fxtransit
+  - match:
+      domain-suffix: "fxtransit.io"
+    policy: $arg.group-82b2c0a23c93315f
+  # Fachost
+  - match:
+      domain-suffix: "fachost.cloud"
+    policy: $arg.group-82b2c0a23c93315f
+  - match:
+      domain-suffix: "dedirock.cn"
+    policy: $arg.group-82b2c0a23c93315f
+  #vmiss
+  - match:
+      domain-suffix: "app.vmiss.com"
+    policy: $arg.group-82b2c0a23c93315f
+
+  #DNS
+  - match:
+      domain-suffix: "xns.one"
+    policy: $arg.group-82b2c0a23c93315f
+
+  #规则订阅
+  - match:
+      domain: "magicrule.pages.dev"
+    policy: $arg.group-58857e5318f3090b
+  - match:
+      domain: "rule2-ze9.pages.dev"
+    policy: $arg.group-58857e5318f3090b
+  - match:
+      domain: "rule-26r.pages.dev"
+    policy: $arg.group-58857e5318f3090b
+
+  #Netflix检测
+  - match:
+      domain-suffix: "ios.prod.cloud.netflix.com"
+    policy: reject
+  - match:
+      domain-suffix: "ios.ngp.prod.cloud.netflix.com"
+    policy: reject
+
+  #cctv
+  - match:
+      domain-suffix: "cctv.cn"
+    policy: direct
+  - match:
+      domain-suffix: "cctv.com"
+    policy: direct
+  - match:
+      domain-suffix: "yangshipin.cn"
+    policy: direct
+
+  #openwebui
+  - match:
+      domain-suffix: "openwebui.cn"
+    policy: $arg.group-82b2c0a23c93315f
+
+  #观影
+  - match:
+      ip-cidr: "217.12.220.40/32"
+    policy: $arg.group-82b2c0a23c93315f
+  - match:
+      domain-suffix: "gying.si"
+    policy: $arg.group-82b2c0a23c93315f
+
+  #mediavault
+  - match:
+      domain-suffix: "mediavault.qzz.io"
+    policy: $arg.group-82b2c0a23c93315f
+  - match:
+      domain-suffix: "muvyo.com"
+    policy: $arg.group-82b2c0a23c93315f
+  - match:
+      domain: "l.muvyo.com"
+    policy: $arg.group-82b2c0a23c93315f
+
+  #manggo
+  - match:
+      domain: "manggo.pylogmon.cn"
+    policy: $arg.group-82b2c0a23c93315f
+
+  #IP测试
+  - match:
+      domain-suffix: "antping.com"
+    policy: $arg.group-82b2c0a23c93315f
+  - match:
+      domain-suffix: "myip.ipip.net"
+    policy: direct
+
+  #订阅
+  - match:
+      domain-suffix: "sub.czrk168.top"
+    policy: $arg.group-82b2c0a23c93315f
+  - match:
+      domain-suffix: "ikuuu.pw"
+    policy: $arg.group-82b2c0a23c93315f
+  - match:
+      domain-suffix: "ikuuu.top"
+    policy: $arg.group-82b2c0a23c93315f
+
+  #115
+  - match:
+      domain-suffix: "anxia.com"
+    policy: direct
+
+  #剧迷
+  - match:
+      domain-suffix: "gimy115.top"
+    policy: $arg.group-82b2c0a23c93315f
+
+  - match:
+      domain: "nyxen.org"
+    policy: $arg.group-82b2c0a23c93315f
+  - match:
+      domain-suffix: "workingspaceshq.com"
+    policy: direct
+  - match:
+      domain-suffix: "linuxdo.org"
+    policy: direct
+  - match:
+      domain: "hdhive.tgtodrive.top"
+    policy: $arg.group-82b2c0a23c93315f
+  - match:
+      domain-suffix: "pay.lind0.cn"
+    policy: $arg.group-82b2c0a23c93315f
+
+  - match:
+      domain: "faka.embyhod.com"
+    policy: $arg.group-82b2c0a23c93315f
+
+  #蜂巢
+  - match:
+      domain-suffix: "pting.club"
+    policy: $arg.group-82b2c0a23c93315f
+
+  # IP CIDR 规则
+  - match:
+      ip-cidr: "103.212.187.44/32"
+    policy: direct
+  - match:
+      ip-cidr: "165.99.43.118/32"
+    policy: direct
+  - match:
+      ip-cidr: "50.7.158.194/32"
+    policy: $arg.group-cf2abf0c5be326cb
+  - match:
+      ip-cidr: "123.51.231.132/32"
+    policy: $arg.group-33db161daa042c42
+  - match:
+      ip-cidr: "60.250.121.103/32"
+    policy: $arg.group-33db161daa042c42
+  - match:
+      ip-cidr: "39.106.169.21/32"
+    policy: direct
+
+  #
+  - match:
+      domain-keyword: "astro"
+    policy: $arg.group-0a0cd9cbcb75ca40
+  - match:
+      domain-keyword: "wavve"
+    policy: $arg.group-0a0cd9cbcb75ca40
+  - match:
+      domain-suffix: "croli.net"
+    policy: $arg.group-0a0cd9cbcb75ca40
+
+  #nodeseek
+  - match:
+      domain-suffix: "nodeseek.com"
+    policy: $arg.group-82b2c0a23c93315f
+  - match:
+      domain-suffix: "nodequality.com"
+    policy: $arg.group-82b2c0a23c93315f
+  - match:
+      domain-suffix: "nodeimage.com"
+    policy: $arg.group-82b2c0a23c93315f
+
+  #pt
+  - match:
+      domain-keyword: "tracker"
+    policy: direct
+  - match:
+      domain-keyword: "v6tracker"
+    policy: direct
+
+  #ouo
+  - match:
+      domain: "oss2-china-south-bucket.selectgroup.click"
+    policy: direct
+  - match:
+      domain: "oss1-china-alibaba-bucket.selectgroup.click"
+    policy: direct
+  - match:
+      domain-suffix: "oss-china-bucket.c1-click.selectgroup.click"
+    policy: direct
+  - match:
+      domain-keyword: "selectgroup"
+    policy: direct
+  - match:
+      domain-keyword: "oss-china-bucket"
+    policy: direct
+
+  #泡泡狗
+  - match:
+      domain-suffix: "subxiandan.top"
+    policy: $arg.group-82b2c0a23c93315f
+
+  #花云订阅
+  - match:
+      domain: "api.xmancdn.net"
+    policy: direct
+  - match:
+      domain: "api-huacloud.net"
+    policy: direct
+  - match:
+      domain-suffix: "api-flowercloud.com"
+    policy: direct
+  - match:
+      domain-suffix: "api-huacloud.com"
+    policy: direct
+
+  #元数据
+  - match:
+      domain-suffix: "thetvdb.com"
+    policy: $arg.group-82b2c0a23c93315f
+  - match:
+      domain: "image.tmdb.org"
+    policy: direct
+  - match:
+      domain-suffix: "tmdb.org"
+    policy: $arg.group-82b2c0a23c93315f
+  - match:
+      domain-suffix: "cloudfront.net"
+    policy: direct
+  - match:
+      domain-suffix: "themoviedb.org"
+    policy: $arg.group-82b2c0a23c93315f
+  - match:
+      domain-suffix: "fanart.tv"
+    policy: $arg.group-82b2c0a23c93315f
+
+  #绿茵直播
+  - match:
+      domain-suffix: "lyzb33.pp"
+    policy: direct
+  - match:
+      domain-suffix: "lyzb.live"
+    policy: direct
+  - match:
+      domain-suffix: "lyzb3.app"
+    policy: direct
+  - match:
+      domain-suffix: "zb21sajhh83230-9939.app"
+    policy: direct
+  - match:
+      domain-suffix: "live07.workingspaceshq.com"
+    policy: direct
+
+  #不死鸟
+  - match:
+      domain: "iui.su"
+    policy: direct
+
+  #众映
+  - match:
+      domain: "crhemby.mingri.site"
+    policy: direct
+  - match:
+      domain-suffix: "embyhod.com"
+    policy: direct
+
+  #影巢
+  - match:
+      domain-suffix: "hdhive.com"
+    policy: $arg.group-82b2c0a23c93315f
+  - match:
+      domain-suffix: "re0.me"
+    policy: $arg.group-82b2c0a23c93315f
+
+  #可莉
+  - match:
+      domain-suffix: "kelee.one"
+    policy: $arg.group-82b2c0a23c93315f
+
+  #Steam CDN分配规则
+  - match:
+      domain-suffix: "steamserver.net"
+    policy: direct
+
+  #小A网
+  - match:
+      domain-suffix: "jable.tv"
+    policy: $arg.group-82b2c0a23c93315f
+
+  #turrit
+  - match:
+      domain-keyword: "iturrit"
+    policy: $arg.group-acdd1e734125f341
+
+  #惊蛰
+  - match:
+      domain: "emby.jingzhe.pro"
+    policy: direct
+
+  #duang
+  - match:
+      domain: "duangks.com"
+    policy: $arg.group-82b2c0a23c93315f
+
+  #礼品卡
+  - match:
+      domain-suffix: "seagmcdn.com"
+    policy: direct
+  - match:
+      domain-suffix: "seagm.com"
+    policy: direct
+  #pixman
+  # 以下规则需要国内直连
+
+  ## TPTV
+  - match:
+      domain-suffix: "mobaibox.com"
+    policy: direct
+  - match:
+      ip-cidr: "183.207.0.0/16"
+      no-resolve: true
+    policy: direct
+
+  ## YSP
+  - match:
+      domain-suffix: "cctv.cn"
+    policy: direct
+  - match:
+      domain-suffix: "yangshipin.cn"
+    policy: direct
+
+  ## ITV
+  - match:
+      domain-suffix: "dnsany.com"
+    policy: direct
+  - match:
+      domain-suffix: "cmvideo.cn"
+    policy: direct
+  - match:
+      domain-suffix: "chinamobile.com"
+    policy: direct
+
+  # 以下规则需要台湾线路
+  ## 4GTV
+  - match:
+      domain-suffix: "cdn.hinet.net"
+    policy: $arg.group-33db161daa042c42
+  - match:
+      domain-suffix: "ofissaifreepc.akamaized.net"
+    policy: $arg.group-33db161daa042c42
+  - match:
+      domain-suffix: "ntd-tgc.cdn.hinet.netinet.net"
+    policy: $arg.group-33db161daa042c42
+  - match:
+      domain-suffix: "4gtvfree-cds.cdn.hinet.net"
+    policy: $arg.group-33db161daa042c42
+  - match:
+      domain-suffix: "4gtvfree-mozai.4gtv.tv"
+    policy: $arg.group-33db161daa042c42
+  - match:
+      domain-suffix: "4gtvfreepc-cds.cdn.hinet.net"
+    policy: $arg.group-33db161daa042c42
+  - match:
+      domain-suffix: "ntd-tgc.cdn.hinet.net"
+    policy: $arg.group-33db161daa042c42
+  - match:
+      domain-suffix: "smart.pendy.dpdns.org"
+    policy: $arg.group-58857e5318f3090b
+  - match:
+      domain-suffix: "sport.pendy.dpdns.org"
+    policy: $arg.group-58857e5318f3090b
+  - match:
+      domain-suffix: "docker.livednow.dpdns.org"
+    policy: $arg.group-58857e5318f3090b
+  - match:
+      domain-suffix: "pendy.dpdns.org"
+    policy: $arg.group-33db161daa042c42
+  # 以下规则需要海外线路
+  ## 4GTV & Hamivideo
+  - match:
+      domain-suffix: "4gtv.tv"
+    policy: $arg.group-d448d143c4e04eb6
+  - match:
+      domain-suffix: "hinet.net"
+    policy: $arg.group-33db161daa042c42
+  - match:
+      domain-suffix: "ofiii.com"
+    policy: $arg.group-d448d143c4e04eb6
+  #gooodies
+  - match:
+      domain-suffix: "gooodies.bid"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain-suffix: "challenges.cloudflare.com"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain-suffix: "ofiii.com"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain-suffix: "litv.tv"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain-suffix: "4gtv.tv"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain-suffix: "ptsplus.tv"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain-suffix: "eltaott.tv"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain-suffix: "myvideo.net.tw"
+    policy: $arg.group-33db161daa042c42
+  - match:
+      domain-suffix: "hop.com.tw"
+    policy: $arg.group-33db161daa042c42
+  - match:
+      domain: "fa0c43a43680425aa5f8bd53044e0e94.mediatailor.ap-southeast-1.amazonaws.com"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain: "ofissaifreepc.akamaized.net"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain: "kbro-cds.akamaized.net"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain: "live-1-twm.akamaized.net"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain: "tv.fltvshow.com.tw"
+    policy: $arg.group-33db161daa042c42
+  - match:
+      domain: "www.dalitv.com.tw"
+    policy: $arg.group-33db161daa042c42
+  - match:
+      domain: "5cac63a7bf69d.streamlock.net"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain-suffix: "skycdp.com"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain-suffix: "amagi.tv"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain-suffix: "cbsnews.com"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain-suffix: "fast.nbcuni.com"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain-suffix: "thehlive.com"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain-suffix: "ftven.fr"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain-suffix: "franceinfo.fr"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain-suffix: "sky.com"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain-suffix: "tvb.com"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain-suffix: "i9.ee"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain: "prd-vcache.edge-global.akamai.tvb.com"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain: "vs-hls-push-ww-live.akamaized.net"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain: "66e4bbba.wurl.com"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain: "d2e1asnsl7br7b.cloudfront.net"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain: "n24-cdn-live-ybc.ntv.co.jp"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain: "0b73ace69ebb45eaa249bb87837cb958.mediatailor.us-west-2.amazonaws.com"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain: "freqsyndlin.redbull.com"
+    policy: $arg.group-bdc2bedcd4c52c07
+  - match:
+      domain-suffix: "cctv.cn"
+    policy: direct
+  - match:
+      domain-suffix: "cctv.com"
+    policy: direct
+  - match:
+      domain-suffix: "cntv.cn"
+    policy: direct
+  - match:
+      domain-suffix: "citvc.com"
+    policy: direct
+  - match:
+      domain-suffix: "yangshipin.cn"
+    policy: direct
+  #防止tg转圈
+  - match:
+      ip-cidr: "95.161.76.100/31"
+      no-resolve: true
+    policy: reject
+
+  #绿联
+  - match:
+      domain-keyword: "ugreen"
+    policy: direct
+
+  #bing
+  - match:
+      domain-suffix: "cn.bing.com"
+    policy: direct
+
+  #支付
+  - match:
+      domain-suffix: "pay.nft520.cn"
+    policy: $arg.group-82b2c0a23c93315f
+
+  # > 一些比较容易忽视的分流
+  - match:
+      domain: "ad.12306.cn"
+    policy: direct
+  - match:
+      domain: "sdkapp.uve.weibo.com"
+    policy: direct
+  # > 贴吧屏蔽域名dns查询
+  - match:
+      ip-cidr: "180.76.76.200/32"
+    policy: reject
+  # 信息收集
+  - match:
+      url-regex: "\\.log\\."
+    policy: reject
