@@ -1,0 +1,95 @@
+#!name=Twitter最高画质
+#!desc=Twitter/X 图片、头像和横幅原画质复写，媒体与 API 分流。HTTPS 图片复写需启用 MitM。
+#!author=综合优化版 v1.0
+#!date=2026-10-23
+#!loon_version=3.5.1(978)
+#!tag=网络优化
+
+[Rule]
+DOMAIN-SUFFIX,twitter.com,PROXY
+DOMAIN-SUFFIX,x.com,PROXY
+DOMAIN-SUFFIX,twimg.com,PROXY
+DOMAIN-SUFFIX,twitpic.com,PROXY
+DOMAIN-SUFFIX,t.co,PROXY
+DOMAIN-SUFFIX,twitter.io,PROXY
+DOMAIN-SUFFIX,twitterinc.com,PROXY
+DOMAIN-SUFFIX,twtrdns.net,PROXY
+DOMAIN,pbs.twimg.com,PROXY
+DOMAIN,pbs-1.twimg.com,PROXY
+DOMAIN,pbs-2.twimg.com,PROXY
+DOMAIN,abs.twimg.com,PROXY
+DOMAIN,abs-1.twimg.com,PROXY
+DOMAIN,abs-2.twimg.com,PROXY
+DOMAIN,ton.twimg.com,PROXY
+DOMAIN,ton-1.twimg.com,PROXY
+DOMAIN,ton-2.twimg.com,PROXY
+DOMAIN,cdn.syndication.twimg.com,PROXY
+DOMAIN,cdn.syndication-1.twimg.com,PROXY
+DOMAIN,cdn.syndication-2.twimg.com,PROXY
+DOMAIN,ma.twimg.com,PROXY
+DOMAIN,ma-1.twimg.com,PROXY
+DOMAIN,ma-2.twimg.com,PROXY
+DOMAIN,video.twimg.com,PROXY
+DOMAIN,video-1.twimg.com,PROXY
+DOMAIN,video-2.twimg.com,PROXY
+DOMAIN,prod-video-1.twimg.com,PROXY
+DOMAIN,prod-video-2.twimg.com,PROXY
+DOMAIN,prod-fastly-1.video.twimg.com,PROXY
+DOMAIN,prod-fastly-2.video.twimg.com,PROXY
+DOMAIN,prod-fastly-3.video.twimg.com,PROXY
+DOMAIN,prod-fastly-4.video.twimg.com,PROXY
+DOMAIN,prod-fastly-5.video.twimg.com,PROXY
+DOMAIN,prod-fastly-6.video.twimg.com,PROXY
+DOMAIN,prod-fastly-7.video.twimg.com,PROXY
+DOMAIN,prod-fastly-8.video.twimg.com,PROXY
+DOMAIN,prod-fastly-9.video.twimg.com,PROXY
+DOMAIN,prod-fastly-10.video.twimg.com,PROXY
+DOMAIN,prod-fastly-eu-central-1.video.twimg.com,PROXY
+DOMAIN,prod-fastly-eu-west-1.video.twimg.com,PROXY
+DOMAIN,prod-fastly-ap-south-1.video.twimg.com,PROXY
+DOMAIN,prod-fastly-ap-northeast-1.video.twimg.com,PROXY
+DOMAIN,prod-fastly-ap-southeast-1.video.twimg.com,PROXY
+DOMAIN,prod-fastly-sa-east-1.video.twimg.com,PROXY
+DOMAIN,api.twitter.com,PROXY
+DOMAIN,api.x.com,PROXY
+DOMAIN,upload.twitter.com,PROXY
+DOMAIN,upload.x.com,PROXY
+DOMAIN,stream.twitter.com,PROXY
+DOMAIN,userstream.twitter.com,PROXY
+DOMAIN,sitestream.twitter.com,PROXY
+DOMAIN,caps.twitter.com,PROXY
+DOMAIN,capitol.twitter.com,PROXY
+DOMAIN,mobile.twitter.com,PROXY
+DOMAIN,mobile.x.com,PROXY
+DOMAIN,analytics.twitter.com,PROXY
+DOMAIN,ads.twitter.com,PROXY
+DOMAIN,business.twitter.com,PROXY
+DOMAIN,help.twitter.com,PROXY
+DOMAIN,status.twitter.com,PROXY
+DOMAIN,blog.twitter.com,PROXY
+DOMAIN,developer.twitter.com,PROXY
+DOMAIN,docs.fabric.io,PROXY
+DOMAIN,data-api.twitter.com,PROXY
+DOMAIN,gnip.com,PROXY
+DOMAIN,t.co,PROXY
+DOMAIN-SUFFIX,t.co,PROXY
+IP-CIDR,104.244.42.0/24,PROXY,no-resolve
+IP-CIDR,104.244.43.0/24,PROXY,no-resolve
+IP-CIDR,192.133.76.0/22,PROXY,no-resolve
+IP-CIDR,199.16.156.0/22,PROXY,no-resolve
+IP-CIDR,199.59.148.0/22,PROXY,no-resolve
+IP-CIDR,199.59.150.0/24,PROXY,no-resolve
+IP-CIDR,202.160.128.0/22,PROXY,no-resolve
+IP-CIDR,209.237.192.0/19,PROXY,no-resolve
+
+[Rewrite]
+request if ${url} ~= /^https?:\/\/pbs\.twimg\.com\/media\/([^?]+)\?(.*)name=(small|medium|large|thumb|360x360|900x900)(.*)$/ as image then url.replace("https://pbs.twimg.com/media/${image.1}?${image.2}name=orig${image.4}")
+request if ${url} ~= /^https?:\/\/pbs\.twimg\.com\/media\/([^?]+)\?format=(jpg|png|webp)$/ as image then url.replace("https://pbs.twimg.com/media/${image.1}?format=${image.2}&name=orig")
+request if ${url} ~= /^https?:\/\/pbs\.twimg\.com\/card_img\/([^?]+)\?(.*)name=(small|medium|large|thumb)(.*)$/ as image then url.replace("https://pbs.twimg.com/card_img/${image.1}?${image.2}name=orig${image.4}")
+request if ${url} ~= /^https?:\/\/pbs\.twimg\.com\/profile_images\/([^\/]+)\/([^_]+)_(normal|bigger|mini|reasonably_small)\.(jpg|png|webp)$/ as image then url.replace("https://pbs.twimg.com/profile_images/${image.1}/${image.2}.${image.4}")
+request if ${url} ~= /^https?:\/\/pbs\.twimg\.com\/profile_images\/([^\/]+)\/([^_]+)_(normal|bigger|mini|reasonably_small)\.(jpg|png|webp)\?(.*)$/ as image then url.replace("https://pbs.twimg.com/profile_images/${image.1}/${image.2}.${image.4}?${image.5}")
+request if ${url} ~= /^https?:\/\/pbs\.twimg\.com\/profile_banners\/([^\/]+)\/([^?]+)\?(.*)name=(small|medium|large|thumb)(.*)$/ as image then url.replace("https://pbs.twimg.com/profile_banners/${image.1}/${image.2}?${image.3}name=orig${image.5}")
+request if ${url} ~= /^https?:\/\/pbs\.twimg\.com\/emoji\/([^?]+)\?(.*)name=(small|medium|large)(.*)$/ as image then url.replace("https://pbs.twimg.com/emoji/${image.1}?${image.2}name=orig${image.4}")
+
+[Mitm]
+hostname = pbs.twimg.com

@@ -1,0 +1,99 @@
+#!name=Twitter最高画质
+#!desc=Twitter/X 图片、头像和横幅原画质复写，媒体与 API 分流。HTTPS 图片复写需启用 MitM。
+#!author=综合优化版 v1.0
+#!date=2026-10-23
+#!arguments=twitter_policy:推特社交
+#!arguments-desc=twitter_policy：填写主配置中已有的策略或策略组名称
+#!category=网络优化
+
+[General]
+always-raw-tcp-hosts = %APPEND% video.twimg.com, ton.twimg.com, cdn.syndication.twimg.com, abs.twimg.com, pbs-1.twimg.com
+
+[URL Rewrite]
+^https?://pbs\.twimg\.com/media/([^?]+)\?(.*)name=(small|medium|large|thumb|360x360|900x900)(.*)$ https://pbs.twimg.com/media/$1?$2name=orig$4 header
+^https?://pbs\.twimg\.com/media/([^?]+)\?format=(jpg|png|webp)$ https://pbs.twimg.com/media/$1?format=$2&name=orig header
+^https?://pbs\.twimg\.com/card_img/([^?]+)\?(.*)name=(small|medium|large|thumb)(.*)$ https://pbs.twimg.com/card_img/$1?$2name=orig$4 header
+^https?://pbs\.twimg\.com/profile_images/([^/]+)/([^_]+)_(normal|bigger|mini|reasonably_small)\.(jpg|png|webp)$ https://pbs.twimg.com/profile_images/$1/$2.$4 header
+^https?://pbs\.twimg\.com/profile_images/([^/]+)/([^_]+)_(normal|bigger|mini|reasonably_small)\.(jpg|png|webp)\?(.*)$ https://pbs.twimg.com/profile_images/$1/$2.$4?$5 header
+^https?://pbs\.twimg\.com/profile_banners/([^/]+)/([^?]+)\?(.*)name=(small|medium|large|thumb)(.*)$ https://pbs.twimg.com/profile_banners/$1/$2?$3name=orig$5 header
+^https?://pbs\.twimg\.com/emoji/([^?]+)\?(.*)name=(small|medium|large)(.*)$ https://pbs.twimg.com/emoji/$1?$2name=orig$4 header
+
+[Rule]
+DOMAIN-SUFFIX,twitter.com,{{{twitter_policy}}}
+DOMAIN-SUFFIX,x.com,{{{twitter_policy}}}
+DOMAIN-SUFFIX,twimg.com,{{{twitter_policy}}}
+DOMAIN-SUFFIX,twitpic.com,{{{twitter_policy}}}
+DOMAIN-SUFFIX,t.co,{{{twitter_policy}}}
+DOMAIN-SUFFIX,twitter.io,{{{twitter_policy}}}
+DOMAIN-SUFFIX,twitterinc.com,{{{twitter_policy}}}
+DOMAIN-SUFFIX,twtrdns.net,{{{twitter_policy}}}
+DOMAIN,pbs.twimg.com,{{{twitter_policy}}}
+DOMAIN,pbs-1.twimg.com,{{{twitter_policy}}}
+DOMAIN,pbs-2.twimg.com,{{{twitter_policy}}}
+DOMAIN,abs.twimg.com,{{{twitter_policy}}}
+DOMAIN,abs-1.twimg.com,{{{twitter_policy}}}
+DOMAIN,abs-2.twimg.com,{{{twitter_policy}}}
+DOMAIN,ton.twimg.com,{{{twitter_policy}}}
+DOMAIN,ton-1.twimg.com,{{{twitter_policy}}}
+DOMAIN,ton-2.twimg.com,{{{twitter_policy}}}
+DOMAIN,cdn.syndication.twimg.com,{{{twitter_policy}}}
+DOMAIN,cdn.syndication-1.twimg.com,{{{twitter_policy}}}
+DOMAIN,cdn.syndication-2.twimg.com,{{{twitter_policy}}}
+DOMAIN,ma.twimg.com,{{{twitter_policy}}}
+DOMAIN,ma-1.twimg.com,{{{twitter_policy}}}
+DOMAIN,ma-2.twimg.com,{{{twitter_policy}}}
+DOMAIN,video.twimg.com,{{{twitter_policy}}}
+DOMAIN,video-1.twimg.com,{{{twitter_policy}}}
+DOMAIN,video-2.twimg.com,{{{twitter_policy}}}
+DOMAIN,prod-video-1.twimg.com,{{{twitter_policy}}}
+DOMAIN,prod-video-2.twimg.com,{{{twitter_policy}}}
+DOMAIN,prod-fastly-1.video.twimg.com,{{{twitter_policy}}}
+DOMAIN,prod-fastly-2.video.twimg.com,{{{twitter_policy}}}
+DOMAIN,prod-fastly-3.video.twimg.com,{{{twitter_policy}}}
+DOMAIN,prod-fastly-4.video.twimg.com,{{{twitter_policy}}}
+DOMAIN,prod-fastly-5.video.twimg.com,{{{twitter_policy}}}
+DOMAIN,prod-fastly-6.video.twimg.com,{{{twitter_policy}}}
+DOMAIN,prod-fastly-7.video.twimg.com,{{{twitter_policy}}}
+DOMAIN,prod-fastly-8.video.twimg.com,{{{twitter_policy}}}
+DOMAIN,prod-fastly-9.video.twimg.com,{{{twitter_policy}}}
+DOMAIN,prod-fastly-10.video.twimg.com,{{{twitter_policy}}}
+DOMAIN,prod-fastly-eu-central-1.video.twimg.com,{{{twitter_policy}}}
+DOMAIN,prod-fastly-eu-west-1.video.twimg.com,{{{twitter_policy}}}
+DOMAIN,prod-fastly-ap-south-1.video.twimg.com,{{{twitter_policy}}}
+DOMAIN,prod-fastly-ap-northeast-1.video.twimg.com,{{{twitter_policy}}}
+DOMAIN,prod-fastly-ap-southeast-1.video.twimg.com,{{{twitter_policy}}}
+DOMAIN,prod-fastly-sa-east-1.video.twimg.com,{{{twitter_policy}}}
+DOMAIN,api.twitter.com,{{{twitter_policy}}}
+DOMAIN,api.x.com,{{{twitter_policy}}}
+DOMAIN,upload.twitter.com,{{{twitter_policy}}}
+DOMAIN,upload.x.com,{{{twitter_policy}}}
+DOMAIN,stream.twitter.com,{{{twitter_policy}}}
+DOMAIN,userstream.twitter.com,{{{twitter_policy}}}
+DOMAIN,sitestream.twitter.com,{{{twitter_policy}}}
+DOMAIN,caps.twitter.com,{{{twitter_policy}}}
+DOMAIN,capitol.twitter.com,{{{twitter_policy}}}
+DOMAIN,mobile.twitter.com,{{{twitter_policy}}}
+DOMAIN,mobile.x.com,{{{twitter_policy}}}
+DOMAIN,analytics.twitter.com,{{{twitter_policy}}}
+DOMAIN,ads.twitter.com,{{{twitter_policy}}}
+DOMAIN,business.twitter.com,{{{twitter_policy}}}
+DOMAIN,help.twitter.com,{{{twitter_policy}}}
+DOMAIN,status.twitter.com,{{{twitter_policy}}}
+DOMAIN,blog.twitter.com,{{{twitter_policy}}}
+DOMAIN,developer.twitter.com,{{{twitter_policy}}}
+DOMAIN,docs.fabric.io,{{{twitter_policy}}}
+DOMAIN,data-api.twitter.com,{{{twitter_policy}}}
+DOMAIN,gnip.com,{{{twitter_policy}}}
+DOMAIN,t.co,{{{twitter_policy}}}
+DOMAIN-SUFFIX,t.co,{{{twitter_policy}}}
+IP-CIDR,104.244.42.0/24,{{{twitter_policy}}},no-resolve
+IP-CIDR,104.244.43.0/24,{{{twitter_policy}}},no-resolve
+IP-CIDR,192.133.76.0/22,{{{twitter_policy}}},no-resolve
+IP-CIDR,199.16.156.0/22,{{{twitter_policy}}},no-resolve
+IP-CIDR,199.59.148.0/22,{{{twitter_policy}}},no-resolve
+IP-CIDR,199.59.150.0/24,{{{twitter_policy}}},no-resolve
+IP-CIDR,202.160.128.0/22,{{{twitter_policy}}},no-resolve
+IP-CIDR,209.237.192.0/19,{{{twitter_policy}}},no-resolve
+
+[MITM]
+hostname = %APPEND% pbs.twimg.com

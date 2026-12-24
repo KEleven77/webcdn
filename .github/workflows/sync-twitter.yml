@@ -1,0 +1,47 @@
+name: Sync Twitter Surge and Loon plugins
+
+on:
+  schedule:
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/sync-twitter.yml"
+      - "scripts/sync_twitter.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-twitter-plugins
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout webcdn
+        uses: actions/checkout@v4
+
+      - name: Download and generate the Twitter plugins
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --max-time 30 \
+            'https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/Module/Twitter%E6%9C%80%E9%AB%98%E7%95%AB%E8%B3%AA.sgmodule' \
+            --output "$RUNNER_TEMP/twitter-upstream.sgmodule"
+          python3 scripts/sync_twitter.py "$RUNNER_TEMP/twitter-upstream.sgmodule"
+
+      - name: Commit plugin changes
+        run: |
+          git add -- 'Surge/Twitter最高画质.sgmodule' 'Loon/Twitter最高画质.plugin'
+          if git diff --cached --quiet; then
+            echo "The Twitter plugins are up to date."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Sync Twitter plugins from upstream'
+          git push origin HEAD:main
