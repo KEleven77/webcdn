@@ -1,0 +1,51 @@
+#!name = Emby代理
+#!desc = Emby服务器代理
+#!author = KEleven
+#!icon = https://raw.githubusercontent.com/RuCu6/Loon/main/Icons/app/emby.png
+#!date = 2026-06-21
+[Rule]
+
+# NMEmby
+DOMAIN,film.ohhhh.org,PROXY
+
+# CC公益
+DOMAIN,play.ccisp.eu.org,PROXY
+
+#卡戎
+DOMAIN,play.charontv.com,PROXY
+
+#pual电报服
+DOMAIN,cf.imetyou.top,PROXY
+
+#终点站
+DOMAIN,pub1.emby.wtf,PROXY
+DOMAIN,pub2.emby.wtf,PROXY
+DOMAIN,pub3.emby.wtf,PROXY
+DOMAIN,c.emby.wtf,PROXY
+
+# 垃圾影音
+DOMAIN,cf.xmsl.org,PROXY
+DOMAIN,cf.emby.moe,PROXY
+DOMAIN,cflocal.xxlb.net,PROXY
+
+## 惊蛰
+DOMAIN-SUFFIX,emby.jingzhe.pro,PROXY
+
+## Saturday.lite
+DOMAIN,lite.saturdayent.top,PROXY
+
+## 月饼
+DOMAIN,emby.my,PROXY
+DOMAIN,proxyz-c12d559e06d0bf7f.louyumingdeshizhu.com,PROXY
+DOMAIN-KEYWORD,proxyz,PROXY
+DOMAIN-SUFFIX,louyumingdeshizhu.com,PROXY
+
+#众映
+DOMAIN,rais115.huuwnb.cn,DIRECT
+DOMAIN,rais115.mrstudio.vip,DIRECT
+DOMAIN-KEYWORD,rais115,DIRECT
+
+## NANFLIX
+DOMAIN,usa.nanflix.net,PROXY
+
+
