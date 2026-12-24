@@ -1,4 +1,4 @@
-name: Sync Telegram Surge module
+name: Sync Telegram Surge and Loon plugins
 
 on:
   schedule:
@@ -27,21 +27,21 @@ jobs:
       - name: Checkout webcdn
         uses: actions/checkout@v4
 
-      - name: Download and update the Telegram module
+      - name: Download and generate the Telegram plugins
         run: |
           curl --fail --silent --show-error --location --retry 3 --max-time 30 \
             'https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/Module/Telegram%E5%84%AA%E5%8C%96.sgmodule' \
             --output "$RUNNER_TEMP/telegram-upstream.sgmodule"
           python3 scripts/sync_telegram_surge.py "$RUNNER_TEMP/telegram-upstream.sgmodule"
 
-      - name: Commit module changes
+      - name: Commit plugin changes
         run: |
-          git add -- 'Surge/Telegram优化.sgmodule'
+          git add -- 'Surge/Telegram优化.sgmodule' 'Loon/Telegram优化.plugin'
           if git diff --cached --quiet; then
-            echo "The Telegram module is up to date."
+            echo "The Telegram plugins are up to date."
             exit 0
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Sync Telegram Surge module from upstream'
+          git commit -m 'Sync Telegram plugins from upstream'
           git push origin HEAD:main

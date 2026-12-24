@@ -1,0 +1,20 @@
+#!name=Telegram优化
+#!desc=Telegram 域名、IP 与 CDN 分流，拦截上游指定的 UDP 流量。请在插件设置中选择代理策略组。
+
+[Rule]
+# Telegram UDP 拦截
+AND,((DOMAIN-SUFFIX,telegram.org),(PROTOCOL,UDP)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,t.me),(PROTOCOL,UDP)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,telegram-cdn.org),(PROTOCOL,UDP)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,cdn-telegram.org),(PROTOCOL,UDP)),REJECT-NO-DROP
+AND,((DOMAIN-SUFFIX,telesco.pe),(PROTOCOL,UDP)),REJECT-NO-DROP
+AND,((IP-CIDR,91.108.0.0/16),(PROTOCOL,UDP)),REJECT-NO-DROP
+AND,((IP-CIDR,149.154.160.0/20),(PROTOCOL,UDP)),REJECT-NO-DROP
+AND,((IP-CIDR,5.28.192.0/18),(PROTOCOL,UDP)),REJECT-NO-DROP
+AND,((IP-CIDR,109.239.140.0/24),(PROTOCOL,UDP)),REJECT-NO-DROP
+
+# Telegram 域名与 CDN分流
+OR,((DOMAIN-SUFFIX,telegram.org),(DOMAIN-SUFFIX,t.me),(DOMAIN-SUFFIX,tdesktop.com),(DOMAIN-SUFFIX,telegra.ph),(DOMAIN-SUFFIX,telegram.dog),(DOMAIN-SUFFIX,telegram.me),(DOMAIN-SUFFIX,telegram.space),(DOMAIN-SUFFIX,telesco.pe),(DOMAIN-SUFFIX,graph.org),(DOMAIN-SUFFIX,stel.com),(DOMAIN-SUFFIX,comments.app),(DOMAIN-SUFFIX,quiz.directory),(DOMAIN-SUFFIX,telegramcdn.org),(DOMAIN-SUFFIX,cdn-telegram.org),(DOMAIN-SUFFIX,telergam.com),(DOMAIN-SUFFIX,web.telegram.org),(DOMAIN-SUFFIX,desktop.telegram.org),(DOMAIN-SUFFIX,macos.telegram.org),(DOMAIN-SUFFIX,ios.telegram.org),(DOMAIN-SUFFIX,android.telegram.org),(DOMAIN-SUFFIX,cdn-telegram.org),(DOMAIN-SUFFIX,telegram-cdn.org),(DOMAIN-SUFFIX,telegramdownload.com),(DOMAIN-SUFFIX,usercontent.dev),(DOMAIN-SUFFIX,mbrx.app),(DOMAIN-SUFFIX,telega.one),(DOMAIN-SUFFIX,tg.dev),(DOMAIN-SUFFIX,tx.me),(DOMAIN-SUFFIX,telesco.pe),(DOMAIN-SUFFIX,platao.com),(DOMAIN-SUFFIX,telegramcdn.net)),PROXY
+
+# Telegram IP 与 ASN分流
+OR,((IP-CIDR,91.108.4.0/22,no-resolve),(IP-CIDR,91.108.8.0/22,no-resolve),(IP-CIDR,91.108.12.0/22,no-resolve),(IP-CIDR,91.108.16.0/22,no-resolve),(IP-CIDR,91.108.56.0/22,no-resolve),(IP-CIDR,91.108.58.0/23,no-resolve),(IP-CIDR,91.108.20.0/22,no-resolve),(IP-CIDR,91.108.36.0/23,no-resolve),(IP-CIDR,91.108.42.0/24,no-resolve),(IP-CIDR,91.108.56.0/23,no-resolve),(IP-CIDR,91.108.4.0/22,no-resolve),(IP-CIDR,149.154.160.0/20,no-resolve),(IP-CIDR,149.154.164.0/22,no-resolve),(IP-CIDR,149.154.167.0/24,no-resolve),(IP-CIDR,149.154.168.0/22,no-resolve),(IP-CIDR,149.154.172.0/22,no-resolve),(IP-CIDR,149.154.175.0/24,no-resolve),(IP-CIDR,5.28.192.0/18,no-resolve),(IP-CIDR,109.239.140.0/24,no-resolve),(IP-CIDR,91.105.192.0/23,no-resolve),(IP-CIDR,91.108.13.0/24,no-resolve),(IP-CIDR,91.108.17.0/24,no-resolve),(IP-CIDR,91.108.21.0/24,no-resolve),(IP-CIDR,91.108.57.0/24,no-resolve),(IP-CIDR,91.108.61.0/24,no-resolve),(IP-CIDR,91.108.62.0/24,no-resolve),(IP-CIDR,91.108.63.0/24,no-resolve),(IP-CIDR,149.154.160.0/20,no-resolve),(IP-ASN,44907,no-resolve),(IP-ASN,211157,no-resolve),(IP-ASN,62041,no-resolve)),PROXY

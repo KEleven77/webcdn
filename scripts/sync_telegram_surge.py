@@ -8,6 +8,7 @@ ARGUMENT = "telegram_policy"
 PLACEHOLDER = "{{{telegram_policy}}}"
 ARGUMENT_HELP = "telegram_policy：填写主配置中已有的策略或策略组名称，默认飛機電報"
 DESTINATION = Path("Surge/Telegram优化.sgmodule")
+LOON_DESTINATION = Path("Loon/Telegram优化.plugin")
 
 RULE_POLICY = re.compile(
     r"^([ \t]*(?:FINAL,|[A-Z][A-Z0-9-]*,[ \t]*(?:\(.*\)|[^,]*),)[ \t]*)"
@@ -15,6 +16,14 @@ RULE_POLICY = re.compile(
     + r"(?=[ \t]*(?:,|$))"
 )
 POLICY_FIELD = re.compile(r",[ \t]*" + UPSTREAM_POLICY + r"(?=[ \t]*(?:,|$))")
+LOON_DOMAIN_RULE = re.compile(r"(DOMAIN(?:-SUFFIX)?),([^,()]+)," + re.escape(PLACEHOLDER))
+LOON_IP_RULE = re.compile(
+    r"(IP-CIDR6?|IP-ASN),([^,()]+)," + re.escape(PLACEHOLDER) + r"(,no-resolve)?"
+)
+LOON_UDP_BLOCK = re.compile(
+    r"AND,\(\((?:DOMAIN(?:-SUFFIX)?|IP-CIDR6?),[^,()]+\),\(PROTOCOL,UDP\)\),REJECT-NO-DROP"
+)
+MODULE_SWITCH = re.compile(r"\{\{([#/])([^{}]+)\}\}")
 
 
 def render_module(source: str) -> str:
@@ -67,6 +76,66 @@ def render_module(source: str) -> str:
     return "\n".join(lines) + "\n"
 
 
+def render_loon_plugin(module: str) -> str:
+    arguments = next(line.removeprefix("#!arguments=") for line in module.splitlines()
+                     if line.startswith("#!arguments="))
+    defaults = dict(argument.split(":", 1) for argument in arguments.split(",") if ":" in argument)
+    _, separator, rules = module.partition("\n[Rule]\n")
+    if not separator:
+        raise ValueError("No [Rule] section to convert to Loon")
+
+    active_switch = None
+    blocks = []
+    domains = []
+    addresses = []
+    for line in rules.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+
+        switch = MODULE_SWITCH.fullmatch(line)
+        if switch:
+            action, name = switch.groups()
+            if action == "#" and active_switch is None and defaults.get(name) in {"true", "false"}:
+                active_switch = name
+            elif action == "/" and name == active_switch:
+                active_switch = None
+            else:
+                raise ValueError(f"Unsupported Loon rule switch: {line}")
+            continue
+
+        if active_switch and defaults[active_switch] == "false":
+            continue
+        if LOON_UDP_BLOCK.fullmatch(line):
+            blocks.append(line)
+        elif domain := LOON_DOMAIN_RULE.fullmatch(line):
+            domains.append(f"({domain[1]},{domain[2]})")
+        elif address := LOON_IP_RULE.fullmatch(line):
+            addresses.append(f"({address[1]},{address[2]}{address[3] or ''})")
+        else:
+            raise ValueError(f"Unsupported rule for Loon: {line}")
+
+    if active_switch or not (domains or addresses):
+        raise ValueError("Incomplete Telegram rules for Loon")
+
+    plugin = [
+        "#!name=Telegram优化",
+        "#!desc=Telegram 域名、IP 与 CDN 分流，拦截上游指定的 UDP 流量。请在插件设置中选择代理策略组。",
+        "",
+        "[Rule]",
+    ]
+    if blocks:
+        plugin.extend(["# Telegram UDP 拦截", *blocks, ""])
+    # Keep routing in the same logical-rule phase as UDP blocking.
+    for label, matchers in (("域名与 CDN", domains), ("IP 与 ASN", addresses)):
+        if matchers:
+            plugin.extend([f"# Telegram {label}分流", f"OR,({','.join(matchers)}),PROXY", ""])
+    return "\n".join(plugin).rstrip() + "\n"
+
+
 if __name__ == "__main__":
     source = Path(sys.argv[1]).read_text(encoding="utf-8-sig")
-    DESTINATION.write_text(render_module(source), encoding="utf-8")
+    module = render_module(source)
+    plugin = render_loon_plugin(module)
+    DESTINATION.write_text(module, encoding="utf-8")
+    LOON_DESTINATION.write_text(plugin, encoding="utf-8")
