@@ -1,0 +1,47 @@
+name: Sync Telegram Surge module
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/sync-telegram-surge.yml"
+      - "scripts/sync_telegram_surge.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-telegram-surge
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout webcdn
+        uses: actions/checkout@v4
+
+      - name: Download and update the Telegram module
+        run: |
+          curl --fail --silent --show-error --location --retry 3 --max-time 30 \
+            'https://raw.githubusercontent.com/ConsHorGod/Surge/refs/heads/main/Module/Telegram%E5%84%AA%E5%8C%96.sgmodule' \
+            --output "$RUNNER_TEMP/telegram-upstream.sgmodule"
+          python3 scripts/sync_telegram_surge.py "$RUNNER_TEMP/telegram-upstream.sgmodule"
+
+      - name: Commit module changes
+        run: |
+          git add -- 'Surge/Telegram优化.sgmodule'
+          if git diff --cached --quiet; then
+            echo "The Telegram module is up to date."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Sync Telegram Surge module from upstream'
+          git push origin HEAD:main
