@@ -10,7 +10,7 @@ meta:
 arguments:
   route-policy:
     type: policy
-    default: direct
+    default: Telegram
     label: 分流策略组
   block-udp:
     type: bool

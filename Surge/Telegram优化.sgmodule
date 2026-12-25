@@ -1,7 +1,7 @@
 #!name=Telegram优化
 #!desc=Telegram DC IP直连优化v2，强制TCP屏蔽QUIC，CDN加速，提升下载速度和连接稳定性
-#!arguments=屏蔽QUIC:true,DCIP直连:true,CDN优化:true,更多IP段:true,telegram_policy:飛機電報
-#!arguments-desc=屏蔽QUIC：强制Telegram走TCP，避免UDP443被限速；DCIP直连：Telegram DC IP段走所设策略组；CDN优化：Telegram CDN域名优化加载速度；更多IP段：补充更多Telegram IP段；telegram_policy：填写主配置中已有的策略或策略组名称，默认飛機電報
+#!arguments=屏蔽QUIC:true,DCIP直连:true,CDN优化:true,更多IP段:true,telegram_policy:Telegram
+#!arguments-desc=屏蔽QUIC：强制Telegram走TCP，避免UDP443被限速；DCIP直连：Telegram DC IP段走所设策略组；CDN优化：Telegram CDN域名优化加载速度；更多IP段：补充更多Telegram IP段；telegram_policy：填写主配置中已有的策略或策略组名称，默认Telegram
 
 [Rule]
 {{#DCIP直连}}
