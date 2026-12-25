@@ -1,0 +1,53 @@
+name: Sync Mihomo combined JS
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "Mihomo/*.js"
+      - "!Mihomo/综合版.js"
+      - "scripts/merge_mihomo_overrides.js"
+      - ".github/workflows/sync-mihomo-combined.yml"
+  workflow_run:
+    workflows: ["Sync Telegram modules", "Sync Emby modules from Loon", "Sync Loon to Mihomo"]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-mihomo-combined
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Regenerate combined JS from latest main
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git reset --hard FETCH_HEAD
+            node scripts/merge_mihomo_overrides.js
+            git add -- 'Mihomo/综合版.js'
+            if git diff --cached --quiet; then
+              exit 0
+            fi
+            git commit -m 'Sync Mihomo combined JS'
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+          done
+          exit 1
