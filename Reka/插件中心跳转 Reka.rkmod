@@ -1,0 +1,55 @@
+schema-version: 1
+kind: module
+
+# 改编自 IBL3ND 的 surge-loon-to-egern.yaml。
+meta:
+  id: plugin-hub-to-reka
+  name: 插件中心跳转 Reka
+  description:
+    zh-Hans: 将可莉插件中心和 surge.qingr.moe 的模块安装链接改写为 Reka 链接。需要启用 HTTPS 解密并信任 Reka 证书。
+    en: Rewrite supported plugin hub install links to open the Reka module import screen.
+  version: "1.0.0"
+  author: IBL3ND (original Egern module) / ported for Reka
+  homepage: https://hub.kelee.one
+  icon: arrow.down.app
+  category: utility
+  tags: [plugin, hub, install, rewrite]
+  platforms: [ios, macos]
+
+mitm:
+  hostnames:
+    - hub.kelee.one
+    - pluginhub.kelee.one
+    - surge.qingr.moe
+  auto-quic-block: true
+
+header-rewrites:
+  - match: '^https://((pluginhub|hub)\.kelee\.one|surge\.qingr\.moe)/'
+    phase: request
+    op: replace
+    name: Accept-Encoding
+    value: identity
+  - match: '^https://((pluginhub|hub)\.kelee\.one|surge\.qingr\.moe)/'
+    phase: request
+    op: del
+    name: If-None-Match
+  - match: '^https://((pluginhub|hub)\.kelee\.one|surge\.qingr\.moe)/'
+    phase: request
+    op: del
+    name: If-Modified-Since
+
+body-rewrites:
+  # 保留原模块 URL 的编码，仅替换安装链接前缀。
+  - match: '^https://((pluginhub|hub)\.kelee\.one|surge\.qingr\.moe)/'
+    phase: response
+    replace:
+      - pattern: 'loon:///?import\?plugin='
+        value: 'reka://install-module?url='
+      - pattern: 'surge:///?install-module\?url='
+        value: 'reka://install-module?url='
+      - pattern: 'egern:///?modules/new\?url='
+        value: 'reka://install-module?url='
+      - pattern: 'quantumult-x:///?install\?plugin='
+        value: 'reka://install-module?url='
+      - pattern: 'shadowrocket:///?addmodule\?url='
+        value: 'reka://install-module?url='
