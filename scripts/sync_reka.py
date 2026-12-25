@@ -5,7 +5,7 @@ import re
 import sys
 from pathlib import Path
 
-from sync_telegram_surge import MODULE_SWITCH, PLACEHOLDER
+from sync_telegram_surge import DEFAULT_TELEGRAM_POLICY, MODULE_SWITCH, PLACEHOLDER
 from sync_twitter import IMAGE_HOST, NAME as TWITTER_NAME, SURGE_POLICY
 
 
@@ -28,7 +28,7 @@ UDP_BLOCK = re.compile(
 )
 
 
-def module_header(module_id: str, name: str, description: str) -> list[str]:
+def module_header(module_id: str, name: str, description: str, default_policy: str = "direct") -> list[str]:
     return [
         "schema-version: 1",
         "kind: module",
@@ -42,7 +42,7 @@ def module_header(module_id: str, name: str, description: str) -> list[str]:
         "arguments:",
         "  route-policy:",
         "    type: policy",
-        "    default: direct",
+        f"    default: {default_policy}",
         "    label: 分流策略组",
     ]
 
@@ -77,6 +77,7 @@ def render_telegram(surge: str) -> str:
     lines = module_header(
         "telegram-optimization", TELEGRAM_NAME,
         "Telegram 域名、IP 和 CDN 分流，按上游范围拦截 UDP。请在参数设置中选择策略组。",
+        default_policy=DEFAULT_TELEGRAM_POLICY,
     )
     declaration = next(line.removeprefix("#!arguments=") for line in surge.splitlines()
                        if line.startswith("#!arguments="))

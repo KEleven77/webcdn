@@ -6,10 +6,10 @@ from loon_to_mihomo import render_js, yaml_quote
 
 
 UPSTREAM_POLICY = "飛機電報"
-MIHOMO_POLICY = "Telegram"
+DEFAULT_TELEGRAM_POLICY = "Telegram"
 ARGUMENT = "telegram_policy"
 PLACEHOLDER = "{{{telegram_policy}}}"
-ARGUMENT_HELP = "telegram_policy：填写主配置中已有的策略或策略组名称，默认飛機電報"
+ARGUMENT_HELP = f"telegram_policy：填写主配置中已有的策略或策略组名称，默认{DEFAULT_TELEGRAM_POLICY}"
 DESTINATION = Path("Surge/Telegram优化.sgmodule")
 LOON_DESTINATION = Path("Loon/Telegram优化.lpx")
 MIHOMO_JS = Path("Mihomo/Telegram优化.js")
@@ -54,10 +54,10 @@ def render_module(source: str) -> str:
             if ARGUMENT in names:
                 raise ValueError(f"Upstream already defines {ARGUMENT}")
             separator = "," if arguments else ""
-            lines[index] = f"#!arguments={arguments}{separator}{ARGUMENT}:{UPSTREAM_POLICY}"
+            lines[index] = f"#!arguments={arguments}{separator}{ARGUMENT}:{DEFAULT_TELEGRAM_POLICY}"
             break
     else:
-        lines.insert(name_index + 1, f"#!arguments={ARGUMENT}:{UPSTREAM_POLICY}")
+        lines.insert(name_index + 1, f"#!arguments={ARGUMENT}:{DEFAULT_TELEGRAM_POLICY}")
 
     for index, line in enumerate(lines):
         if line.startswith("#!arguments-desc="):
@@ -176,7 +176,7 @@ def render_mihomo(module: str) -> tuple[str, str]:
     ]
     for matcher in domains + addresses:
         kind, target, *options = matcher[1:-1].split(",")
-        rules.append(",".join((kind, target, MIHOMO_POLICY, *options)))
+        rules.append(",".join((kind, target, DEFAULT_TELEGRAM_POLICY, *options)))
     source = Path("ConsHorGod/Surge/Module/Telegram優化.sgmodule + local IPv6 routes")
     yaml = "\n".join(["+rules:", *("- " + yaml_quote(rule) for rule in rules)]) + "\n"
     return render_js(source, rules), yaml
