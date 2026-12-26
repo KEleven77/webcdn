@@ -5,7 +5,6 @@ from pathlib import Path
 from loon_to_mihomo import render_js, yaml_quote
 
 
-UPSTREAM_POLICY = "飛機電報"
 DEFAULT_TELEGRAM_POLICY = "Telegram"
 ARGUMENT = "telegram_policy"
 PLACEHOLDER = "{{{telegram_policy}}}"
@@ -24,11 +23,10 @@ LOCAL_IPV6_NETWORKS = (
 )
 
 RULE_POLICY = re.compile(
-    r"^([ \t]*(?:FINAL,|[A-Z][A-Z0-9-]*,[ \t]*(?:\(.*\)|[^,]*),)[ \t]*)"
-    + UPSTREAM_POLICY
-    + r"(?=[ \t]*(?:,|$))"
+    r"^([ \t]*(?:DOMAIN(?:-SUFFIX)?|IP-CIDR6?|IP-ASN),[^,()]+,[ \t]*)"
+    r"([^, \t][^,]*?)(?=[ \t]*(?:,|$))"
 )
-POLICY_FIELD = re.compile(r",[ \t]*" + UPSTREAM_POLICY + r"(?=[ \t]*(?:,|$))")
+RESERVED_POLICIES = {"DIRECT", "REJECT", "REJECT-DROP", "REJECT-NO-DROP"}
 LOON_DOMAIN_RULE = re.compile(r"(DOMAIN(?:-SUFFIX)?),([^,()]+)," + re.escape(PLACEHOLDER))
 LOON_IP_RULE = re.compile(
     r"(IP-CIDR6?|IP-ASN),([^,()]+)," + re.escape(PLACEHOLDER) + r"(,no-resolve)?"
@@ -78,14 +76,15 @@ def render_module(source: str) -> str:
         if not in_rule_section or stripped.startswith(("#", ";", "//")):
             continue
 
-        updated, count = RULE_POLICY.subn(lambda match: match[1] + PLACEHOLDER, line)
-        if POLICY_FIELD.search(updated):
-            raise ValueError(f"Unrecognized policy field at line {index + 1}")
-        lines[index] = updated
-        changed += count
+        match = RULE_POLICY.match(line)
+        if not match or match[2].upper() in RESERVED_POLICIES:
+            continue
+
+        lines[index] = match[1] + PLACEHOLDER + line[match.end():]
+        changed += 1
 
     if not changed:
-        raise ValueError(f"No rules found with upstream policy {UPSTREAM_POLICY}")
+        raise ValueError("No Telegram proxy routing rules found upstream")
     rule_start = next(index for index, line in enumerate(lines) if line.strip() == "[Rule]") + 1
     rule_end = next(
         (index for index in range(rule_start, len(lines)) if re.fullmatch(r"\[[^\]]+\]", lines[index].strip())),
