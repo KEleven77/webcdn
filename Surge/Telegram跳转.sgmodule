@@ -1,0 +1,12 @@
+#!name=Telegram跳转
+#!desc=用所选客户端打开 Telegram 链接。选择 Telegram 时保持原链接。HTTPS 跳转需启用 MitM。
+#!author=panda𝕏 (original Egern module)
+#!homepage=https://github.com/IBL3ND/module
+#!arguments=client:Telegram
+#!arguments-desc=可用客户端：Telegram、Nagram、Swiftgram、Turrit、iMe、Nicegram、Lingogram、Regram
+
+[Script]
+telegram-redirect = type=http-request,pattern=^https?://(t\.me|telegram\.me)/.+,script-path=https://raw.githubusercontent.com/KEleven77/webcdn/main/scripts/telegram-redirect.js,timeout=10,argument="{{{client}}}"
+
+[MITM]
+hostname = %APPEND% t.me, telegram.me
