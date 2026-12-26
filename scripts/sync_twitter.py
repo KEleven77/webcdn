@@ -7,6 +7,7 @@ from pathlib import Path
 NAME = "Twitter最高画质"
 IMAGE_HOST = "pbs.twimg.com"
 DEFAULT_POLICY = "推特社交"
+UPSTREAM_POLICIES = {DEFAULT_POLICY, "國際互聯"}
 SURGE_POLICY = "{{{twitter_policy}}}"
 DESCRIPTION = "Twitter/X 图片、头像和横幅原画质复写，媒体与 API 分流。HTTPS 图片复写需启用 MitM。"
 DOMAIN_RULE = re.compile(r"(DOMAIN(?:-SUFFIX)?|IP-CIDR6?),([^,]+),([^,]+)(,no-resolve)?")
@@ -74,7 +75,7 @@ def convert(source: str) -> tuple[str, str]:
     loon_rules = []
     for line in sections["Rule"]:
         match = DOMAIN_RULE.fullmatch(line)
-        if not match or match[3] != DEFAULT_POLICY:
+        if not match or match[3] not in UPSTREAM_POLICIES:
             raise ValueError(f"Unsupported upstream routing rule: {line}")
         kind, target, _, option = match.groups()
         surge_rules.append(f"{kind},{target},{SURGE_POLICY}{option or ''}")
