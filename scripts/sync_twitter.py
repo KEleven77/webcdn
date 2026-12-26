@@ -7,7 +7,7 @@ from pathlib import Path
 NAME = "Twitter最高画质"
 IMAGE_HOST = "pbs.twimg.com"
 DEFAULT_POLICY = "推特社交"
-UPSTREAM_POLICIES = {DEFAULT_POLICY, "國際互聯"}
+BUILTIN_POLICIES = {"DIRECT", "REJECT", "REJECT-DROP", "REJECT-NO-DROP"}
 SURGE_POLICY = "{{{twitter_policy}}}"
 DESCRIPTION = "Twitter/X 图片、头像和横幅原画质复写，媒体与 API 分流。HTTPS 图片复写需启用 MitM。"
 DOMAIN_RULE = re.compile(r"(DOMAIN(?:-SUFFIX)?|IP-CIDR6?),([^,]+),([^,]+)(,no-resolve)?")
@@ -75,11 +75,14 @@ def convert(source: str) -> tuple[str, str]:
     loon_rules = []
     for line in sections["Rule"]:
         match = DOMAIN_RULE.fullmatch(line)
-        if not match or match[3] not in UPSTREAM_POLICIES:
+        if not match or not match[3].strip():
             raise ValueError(f"Unsupported upstream routing rule: {line}")
-        kind, target, _, option = match.groups()
-        surge_rules.append(f"{kind},{target},{SURGE_POLICY}{option or ''}")
-        loon_rules.append(f"{kind},{target},PROXY{option or ''}")
+        kind, target, policy, option = match.groups()
+        builtin = policy.strip().upper()
+        surge_policy = builtin if builtin in BUILTIN_POLICIES else SURGE_POLICY
+        loon_policy = builtin if builtin in BUILTIN_POLICIES else "PROXY"
+        surge_rules.append(f"{kind},{target},{surge_policy}{option or ''}")
+        loon_rules.append(f"{kind},{target},{loon_policy}{option or ''}")
 
     loon_rewrites = []
     for line in sections["URL Rewrite"]:

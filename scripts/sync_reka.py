@@ -58,16 +58,18 @@ def section_lines(surge: str, section: str) -> list[str]:
     ]
 
 
-def routing_rule(line: str, placeholder: str, enabled: str | None = None) -> list[str]:
+def routing_rule(line: str, placeholder: str, enabled: str | None = None, *,
+                 fixed_policies: dict[str, str] | None = None) -> list[str]:
     match = ROUTE_RULE.fullmatch(line)
-    if not match or match[1] not in MATCH_KEYS or match[3] != placeholder:
+    policies = {placeholder: "$arg.route-policy", **(fixed_policies or {})}
+    if not match or match[1] not in MATCH_KEYS or match[3] not in policies:
         raise ValueError(f"Unsupported Reka routing rule: {line}")
 
     condition, target, _, no_resolve = match.groups()
     result = ["  - match:", f"      {MATCH_KEYS[condition]}: {json.dumps(target)}"]
     if no_resolve:
         result.append("      no-resolve: true")
-    result.append("    policy: $arg.route-policy")
+    result.append(f"    policy: {policies[match[3]]}")
     if enabled:
         result.append(f"    enabled: $arg.{enabled}")
     return result
@@ -135,7 +137,10 @@ def render_twitter(surge: str) -> str:
     )
     lines.extend(["", "rules:"])
     for rule in section_lines(surge, "Rule"):
-        lines.extend(routing_rule(rule, SURGE_POLICY))
+        lines.extend(routing_rule(rule, SURGE_POLICY, fixed_policies={
+            "DIRECT": "direct", "REJECT": "reject",
+            "REJECT-DROP": "reject-drop", "REJECT-NO-DROP": "reject",
+        }))
 
     lines.extend([
         "",
