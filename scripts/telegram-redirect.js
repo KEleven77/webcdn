@@ -1,50 +1,94 @@
-// Client schemes and link coverage based on panda𝕏's Egern module (IBL3ND/module).
-const schemes = {"Telegram":"","Nagram":"na","Swiftgram":"sg","Turrit":"turrit","iMe":"ime","Nicegram":"ng","Lingogram":"lingo","Regram":"regram"};
+// Upstream: https://github.com/IBL3ND/module/blob/main/TgRedirect.js
+/**
+ * Egern: t.me → 第三方 Telegram 客户端重定向
+ *
+ * 说明：
+ * - 客户端选择通过模块的 env_schema 写入模块级 env
+ * - 脚本直接读取 ctx.env.CLIENT
+ */
 
-function telegramRedirect(url, method, client) {
-  const scheme = Object.prototype.hasOwnProperty.call(schemes, client) && schemes[client];
-  if (!scheme || (method && method !== "GET" && method !== "HEAD")) return null;
-  const match = /^https?:\/\/(?:t\.me|telegram\.me)\/([^?#]+)(?:\?([^#]*))?(?:#.*)?$/i.exec(url);
-  if (!match) return null;
-  try {
-    const parts = match[1].split("/").filter(Boolean).map(decodeURIComponent);
-    if (parts[0] === "s") parts.shift();
-    const [name, value, extra] = parts;
-    if (!name || extra) return null;
-    const encode = encodeURIComponent;
-    const query = match[2];
-    if (name[0] === "+" && name.length > 1 && !value) {
-      return scheme + "://join?invite=" + encode(name.slice(1));
-    }
-    if (/^(joinchat|addstickers)$/.test(name) && value) {
-      return scheme + (name === "joinchat" ? "://join?invite=" : "://addstickers?set=") + encode(value);
-    }
-    if (name === "share" && value === "url") {
-      const params = {};
-      for (const field of (query || "").split("&")) {
-        const separator = field.indexOf("=");
-        if (separator < 0) continue;
-        const key = decodeURIComponent(field.slice(0, separator));
-        if ((key === "url" || key === "text") && params[key] === undefined) {
-          params[key] = decodeURIComponent(field.slice(separator + 1).replace(/\+/g, " "));
-        }
-      }
-      return scheme + "://msg_url?url=" + encode(params.url || "") + "&text=" + encode(params.text || "");
-    }
-    if (!/^[A-Za-z0-9_]+$/.test(name) || /^(joinchat|addstickers|share|c)$/.test(name)) return null;
-    if (value && !/^\d+$/.test(value)) return null;
-    return scheme + "://resolve?domain=" + encode(name) +
-      (value ? "&post=" + encode(value) : "") + (query ? "&" + query : "");
-  } catch (_) {
-    return null;
-  }
+const SCHEME = {
+  Telegram: "tg",
+  Nagram: "na",
+  Swiftgram: "sg",
+  Turrit: "turrit",
+  iMe: "ime",
+  Nicegram: "ng",
+  Lingogram: "lingo",
+  Regram: "regram",
+};
+
+function qval(qs, key) {
+  if (!qs) return "";
+  const re = new RegExp(
+    "(?:^|&)" + key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "=([^&]*)",
+  );
+  const m = qs.match(re);
+  return m ? decodeURIComponent(m[1]) : "";
 }
 
-function redirectResponse(location) {
-  return { status: 302, headers: { Location: location, "Cache-Control": "no-store" }, body: "" };
+function deeplink(s, path, qs) {
+  const p = path.split("/").filter(Boolean);
+  if (!p[0]) return "";
+
+  if (p[0][0] === "+") {
+    return `${s}://join?invite=${encodeURIComponent(p[0].slice(1))}`;
+  }
+  if (p[0] === "joinchat" && p[1]) {
+    return `${s}://join?invite=${encodeURIComponent(p[1])}`;
+  }
+  if (p[0] === "addstickers" && p[1]) {
+    return `${s}://addstickers?set=${encodeURIComponent(p[1])}`;
+  }
+  if (p[0] === "share" && p[1] === "url") {
+    return `${s}://msg_url?url=${encodeURIComponent(qval(qs, "url"))}&text=${encodeURIComponent(qval(qs, "text"))}`;
+  }
+  if (p[1] && /^\d+$/.test(p[1])) {
+    return `${s}://resolve?domain=${encodeURIComponent(p[0])}&post=${encodeURIComponent(p[1])}`;
+  }
+  return `${s}://resolve?domain=${encodeURIComponent(p[0])}`;
+}
+
+async function upstreamRedirect(ctx) {
+  const url = ctx.request.url;
+  const m = url.match(/^https?:\/\/(?:t\.me|telegram\.me)\/(.+)$/i);
+  if (!m) return;
+
+  const client = (ctx.env?.CLIENT || "Telegram").trim();
+
+  if (client === "Telegram") return;
+
+  const scheme = SCHEME[client] || "tg";
+
+  let tail = m[1];
+  if (tail.startsWith("s/")) tail = tail.slice(2);
+
+  const qi = tail.indexOf("?");
+  const path = qi < 0 ? tail : tail.slice(0, qi);
+  const qs = qi < 0 ? "" : tail.slice(qi + 1);
+
+  const loc = deeplink(scheme, path, qs);
+  if (!loc) return;
+
+  return ctx.respond({
+    status: 302,
+    headers: {
+      Location: loc,
+      "Cache-Control": "no-store, no-cache",
+    },
+    body: "",
+  });
+}
+
+function selectClient(value) {
+  const client = typeof value === "string" ? value.trim() : "";
+  return ["Telegram","Nagram","Swiftgram","Turrit","iMe","Nicegram","Lingogram","Regram"].includes(client) ? client : "Telegram";
 }
 
 const argument = typeof $argument === "undefined" ? null : $argument;
-const client = typeof argument === "string" ? argument.trim() : argument && argument.client;
-const location = telegramRedirect($request.url, $request.method, client);
-$done(location ? { response: redirectResponse(location) } : {});
+const client = selectClient(typeof argument === "string" ? argument : argument && argument.client);
+const supportedMethod = method => !method || method === "GET" || method === "HEAD";
+const result = supportedMethod($request.method)
+  ? upstreamRedirect({ request: $request, env: { CLIENT: client }, respond: response => ({ response }) })
+  : Promise.resolve(null);
+result.then(result => $done(result || {}), () => $done({}));
