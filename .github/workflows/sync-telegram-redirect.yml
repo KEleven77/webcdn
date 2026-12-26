@@ -1,0 +1,53 @@
+name: Sync Telegram redirect modules
+
+on:
+  schedule:
+    - cron: "41 3 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/sync_telegram_redirect.rb
+      - .github/workflows/sync-telegram-redirect.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-telegram-redirect
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Download matching upstream revisions
+        run: |
+          set -euo pipefail
+          revision=$(git ls-remote https://github.com/IBL3ND/module.git refs/heads/main | cut -f1)
+          [[ "$revision" =~ ^[a-f0-9]{40}$ ]]
+          for file in Telegram.yaml TgRedirect.js; do
+            curl -fsSL --retry 3 --max-time 30 "https://raw.githubusercontent.com/IBL3ND/module/$revision/$file" -o "$RUNNER_TEMP/$file"
+          done
+      - name: Generate and validate modules
+        run: |
+          ruby scripts/sync_telegram_redirect.rb "$RUNNER_TEMP/Telegram.yaml" "$RUNNER_TEMP/TgRedirect.js"
+          node --check scripts/telegram-redirect.js
+          ruby -ryaml -e 'print YAML.safe_load_file(ARGV.fetch(0)).fetch("scripts").fetch(0).fetch("code")' 'Reka/Telegram跳转.rkmod' > "$RUNNER_TEMP/redirect.mjs"
+          node --check "$RUNNER_TEMP/redirect.mjs"
+      - name: Publish changes
+        run: |
+          git add -- 'Surge/Telegram跳转.sgmodule' 'Loon/Telegram跳转.lpx' 'Reka/Telegram跳转.rkmod' scripts/telegram-redirect.js
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Sync Telegram redirect modules from IBL3ND'
+          git push origin HEAD:main
